@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analysis Result — AI AcneCare</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<link href="css/dashboard.css" rel="stylesheet">
+<link href="css/components.css" rel="stylesheet">
+<link href="css/responsive.css" rel="stylesheet">
+</head>
+<body>
+
+<button class="sidebar-toggle-mobile"><i class="bi bi-list fs-4"></i></button>
+<div class="sidebar-backdrop"></div>
+
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <a href="index.html" class="brand-logo"><span class="logo-mark"><i class="bi bi-cpu"></i></span> AI AcneCare</a>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Menu</div>
+      <a href="dashboard.html" class="sidebar-link"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+      <a href="analysis.html" class="sidebar-link active"><i class="bi bi-camera-fill"></i> Analyze</a>
+      <a href="history.html" class="sidebar-link"><i class="bi bi-clock-history"></i> History</a>
+      <a href="profile.html" class="sidebar-link"><i class="bi bi-person-fill"></i> Profile</a>
+    </nav>
+    <div class="sidebar-foot">
+      <a href="index.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Logout</a>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <div class="topbar-search"><i class="bi bi-search"></i><input type="text" placeholder="Search analysis, tips..."></div>
+      <div class="d-flex align-items-center gap-3">
+        <button class="topbar-icon-btn"><i class="bi bi-bell"></i><span class="notif-dot"></span></button>
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="topbar-avatar" alt="User avatar">
+      </div>
+    </header>
+
+    <main class="app-content">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4" data-aos="fade-up">
+        <div>
+          <div class="eyebrow"><i class="bi bi-check2-circle"></i> Analysis Complete</div>
+          <h3 class="mb-0">Your Skin Analysis Result</h3>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="analysis.html" class="btn btn-ghost btn-outline-secondary"><i class="bi bi-arrow-repeat me-1"></i> New Analysis</a>
+          <button class="btn btn-primary ripple"><i class="bi bi-download me-1"></i> Save PDF</button>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Uploaded image + conditions -->
+        <div class="col-lg-4" data-aos="fade-up">
+          <div class="card-premium card-body-lg text-center mb-4">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=500&auto=format&fit=crop" class="img-fluid rounded-xl shadow-premium mb-3" alt="Uploaded facial image" style="aspect-ratio:1/1;object-fit:cover;">
+            <div class="small text-muted-soft">Uploaded on 1 Aug 2026, 09:24 AM</div>
+          </div>
+          <div class="card-premium card-body-lg">
+            <h6 class="mb-3"><i class="bi bi-clipboard2-pulse text-primary-brand me-2"></i>Detected Conditions</h6>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="condition-badge"><i class="bi bi-circle-fill text-warning"></i> Papule</span>
+              <span class="condition-badge"><i class="bi bi-circle-fill text-danger"></i> Pustule</span>
+              <span class="condition-badge"><i class="bi bi-circle-fill text-danger"></i> Redness</span>
+              <span class="condition-badge"><i class="bi bi-circle-fill text-warning"></i> Inflammation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result meters -->
+        <div class="col-lg-8" data-aos="fade-up" data-aos-delay="100">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="card-premium card-body-lg text-center h-100">
+                <span class="badge-soft b-warning mx-auto mb-3">Acne Severity</span>
+                <div class="result-meter" data-pct="72">
+                  <svg width="150" height="150" viewBox="0 0 150 150">
+                    <circle class="meter-track" cx="75" cy="75" r="62"></circle>
+                    <circle class="meter-bar" cx="75" cy="75" r="62" stroke="#F79009"></circle>
+                  </svg>
+                  <div class="meter-label"><span class="val">0%</span><span class="cap">Confidence</span></div>
+                </div>
+                <h5 class="mt-3 mb-1">Moderate</h5>
+                <p class="small mb-0">Possible range: Mild – Severe. Model is most confident in <strong>Moderate</strong>.</p>
+                <div class="d-flex justify-content-center gap-2 flex-wrap mt-3">
+                  <span class="badge-soft b-success">Mild 12%</span>
+                  <span class="badge-soft b-warning">Moderate 72%</span>
+                  <span class="badge-soft b-danger">Severe 14%</span>
+                  <span class="badge-soft b-secondary">Very Severe 2%</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card-premium card-body-lg text-center h-100">
+                <span class="badge-soft b-accent mx-auto mb-3">Skin Type</span>
+                <div class="result-meter" data-pct="88">
+                  <svg width="150" height="150" viewBox="0 0 150 150">
+                    <circle class="meter-track" cx="75" cy="75" r="62"></circle>
+                    <circle class="meter-bar" cx="75" cy="75" r="62" stroke="#4F8CFF"></circle>
+                  </svg>
+                  <div class="meter-label"><span class="val">0%</span><span class="cap">Confidence</span></div>
+                </div>
+                <h5 class="mt-3 mb-1">Oily</h5>
+                <p class="small mb-0">Excess sebum detected across the T-zone area.</p>
+                <div class="d-flex justify-content-center gap-2 flex-wrap mt-3">
+                  <span class="badge-soft b-success">Normal 6%</span>
+                  <span class="badge-soft b-warning">Dry 6%</span>
+                  <span class="badge-soft b-primary">Oily 88%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recommendation -->
+          <div class="card-premium card-body-lg mt-4">
+            <h5 class="mb-4"><i class="bi bi-journal-medical text-primary-brand me-2"></i>Skincare Recommendation</h5>
+            <div class="row g-4">
+              <div class="col-md-6">
+                <h6 class="mb-2"><i class="bi bi-sunrise me-2 text-warning"></i>Morning Routine</h6>
+                <ol class="routine-list">
+                  <li><span class="routine-num">1</span><span>Gentle salicylic acid cleanser to control oil</span></li>
+                  <li><span class="routine-num">2</span><span>Niacinamide serum to reduce inflammation</span></li>
+                  <li><span class="routine-num">3</span><span>Oil-free moisturizer</span></li>
+                  <li><span class="routine-num">4</span><span>Broad-spectrum SPF 30+ sunscreen</span></li>
+                </ol>
+              </div>
+              <div class="col-md-6">
+                <h6 class="mb-2"><i class="bi bi-moon-stars me-2 text-primary-brand"></i>Evening Routine</h6>
+                <ol class="routine-list">
+                  <li><span class="routine-num">1</span><span>Double cleanse to remove sebum &amp; sunscreen</span></li>
+                  <li><span class="routine-num">2</span><span>Azelaic acid to target redness</span></li>
+                  <li><span class="routine-num">3</span><span>Ceramide-based night cream</span></li>
+                  <li><span class="routine-num">4</span><span>Spot treatment on active pustules</span></li>
+                </ol>
+              </div>
+            </div>
+
+            <hr class="divider-soft my-4">
+
+            <h6 class="mb-3">Recommended Ingredients</h6>
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <span class="chip"><span class="dot"></span>Niacinamide</span>
+              <span class="chip"><span class="dot"></span>Salicylic Acid</span>
+              <span class="chip"><span class="dot"></span>Ceramide</span>
+              <span class="chip"><span class="dot"></span>Azelaic Acid</span>
+              <span class="chip"><span class="dot"></span>Panthenol</span>
+            </div>
+
+            <h6 class="mb-3">Things To Avoid</h6>
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <span class="chip chip-avoid"><span class="dot"></span>Heavy Oils</span>
+              <span class="chip chip-avoid"><span class="dot"></span>Alcohol-based Toner</span>
+              <span class="chip chip-avoid"><span class="dot"></span>Over-exfoliation</span>
+              <span class="chip chip-avoid"><span class="dot"></span>Comedogenic Makeup</span>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="d-flex gap-3 align-items-start p-3 rounded-xl bg-soft-primary">
+                  <i class="bi bi-droplet-half fs-4 text-primary-brand"></i>
+                  <div>
+                    <div class="fw-semibold">Hydration Tip</div>
+                    <p class="small mb-0">Drink at least 2L of water daily and use a lightweight, oil-free moisturizer twice a day.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="d-flex gap-3 align-items-start p-3 rounded-xl bg-soft-primary">
+                  <i class="bi bi-sun fs-4 text-warning"></i>
+                  <div>
+                    <div class="fw-semibold">Sunscreen Reminder</div>
+                    <p class="small mb-0">Reapply SPF 30+ every 3–4 hours, especially with active inflammation.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Disclaimer -->
+          <div class="disclaimer-card mt-4">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <div>
+              <div class="fw-semibold mb-1">For educational purposes only</div>
+              <p class="small mb-0">This result is generated by an AI model for academic research and does not replace professional dermatological diagnosis. Please consult a certified dermatologist for medical advice.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

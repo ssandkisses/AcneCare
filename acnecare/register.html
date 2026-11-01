@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — AI AcneCare</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<link href="css/components.css" rel="stylesheet">
+<link href="css/responsive.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="auth-wrap">
+  <!-- ===================== LEFT VISUAL ===================== -->
+  <div class="auth-visual">
+    <div class="bg-mesh">
+      <span class="blur-circle c1"></span>
+      <span class="blur-circle c2"></span>
+    </div>
+    <div class="content text-center" style="max-width:420px;">
+      <a class="brand-logo justify-content-center mb-5" href="index.html">
+        <span class="logo-mark"><i class="bi bi-cpu"></i></span> AI AcneCare
+      </a>
+      <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop" class="img-fluid rounded-xl shadow-lg mb-4" alt="Skin analysis illustration" style="max-height:320px;object-fit:cover;">
+      <h3 class="text-white">Start your AI skin journey</h3>
+      <p class="text-white-50">Create an account to unlock personalized acne and skin type analysis.</p>
+    </div>
+  </div>
+
+  <!-- ===================== RIGHT FORM ===================== -->
+  <div class="auth-form-side">
+    <div class="bg-mesh d-lg-none"><span class="blur-circle c1"></span><span class="blur-circle c2"></span></div>
+    <div class="auth-card glass position-relative" data-aos="fade-up">
+      <a href="index.html" class="brand-logo mb-4 d-lg-none justify-content-center">
+        <span class="logo-mark"><i class="bi bi-cpu"></i></span> AI AcneCare
+      </a>
+      <h3 class="mb-1">Create your account</h3>
+      <p class="mb-4">Join thousands using AI to understand their skin.</p>
+
+      <form id="registerForm" novalidate>
+        <div class="mb-3">
+          <label class="form-label fw-semibold small">Full Name</label>
+          <div class="input-group-premium">
+            <i class="bi bi-person"></i>
+            <input type="text" class="form-control form-control-premium" placeholder="Your full name" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold small">Email Address</label>
+          <div class="input-group-premium">
+            <i class="bi bi-envelope"></i>
+            <input type="email" class="form-control form-control-premium" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold small">Password</label>
+          <div class="input-group-premium">
+            <i class="bi bi-lock"></i>
+            <input type="password" class="form-control form-control-premium" placeholder="••••••••" required>
+            <i class="bi bi-eye toggle-pass"></i>
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-semibold small">Confirm Password</label>
+          <div class="input-group-premium">
+            <i class="bi bi-lock-fill"></i>
+            <input type="password" class="form-control form-control-premium" placeholder="••••••••" required>
+            <i class="bi bi-eye toggle-pass"></i>
+          </div>
+        </div>
+        <a href="dashboard.html" class="btn btn-primary w-100 btn-lg ripple">Create Account <i class="bi bi-arrow-right ms-1"></i></a>
+      </form>
+
+      <div class="text-center mt-4">
+        <span class="small text-muted-soft">Already have an account? </span>
+        <a href="login.html" class="small fw-semibold text-primary-brand">Login</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

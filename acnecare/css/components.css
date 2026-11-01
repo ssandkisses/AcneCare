@@ -1,0 +1,99 @@
+/* ==========================================================================
+   AI AcneCare — Component Library
+   ========================================================================== */
+
+/* ---- Ingredient chip ---- */
+.chip{
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px;
+  border-radius: var(--r-pill); background: var(--bg-alt); font-size: .84rem; font-weight: 600;
+  color: var(--secondary); border: 1px solid var(--border);
+}
+.chip .dot{ width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+.chip.chip-avoid{ background: rgba(var(--danger-rgb),.06); color: #C4372D; border-color: rgba(var(--danger-rgb),.15); }
+.chip.chip-avoid .dot{ background: var(--danger); }
+
+/* ---- Routine list ---- */
+.routine-list{ list-style: none; margin: 0; padding: 0; }
+.routine-list li{
+  display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px dashed var(--border); align-items: flex-start;
+}
+.routine-list li:last-child{ border-bottom: none; }
+.routine-num{
+  width: 28px; height: 28px; border-radius: 50%; background: var(--bg-alt); color: var(--primary);
+  font-size: .78rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+
+/* ---- Empty state ---- */
+.empty-state{ text-align: center; padding: 4rem 1rem; }
+.empty-state i{
+  font-size: 3rem; color: var(--primary); background: var(--bg-alt); width: 96px; height: 96px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+}
+
+/* ---- Disclaimer card ---- */
+.disclaimer-card{
+  border-radius: var(--r-md); background: rgba(var(--warning-rgb),.07); border: 1px solid rgba(var(--warning-rgb),.2);
+  padding: 1.2rem 1.4rem; display: flex; gap: 14px; align-items: flex-start;
+}
+.disclaimer-card i{ color: var(--warning); font-size: 1.3rem; margin-top: 2px; }
+
+/* ---- Profile ---- */
+.profile-cover{
+  height: 130px; border-radius: var(--r-xl) var(--r-xl) 0 0;
+  background: linear-gradient(120deg, var(--primary), var(--accent));
+  position: relative;
+}
+.profile-avatar-wrap{ margin-top: -56px; text-align: center; }
+.profile-avatar-lg{
+  width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 5px solid #fff; box-shadow: var(--shadow-md);
+}
+.profile-stat{ text-align: center; padding: 1rem 0; }
+.profile-stat .num{ font-family: 'Poppins'; font-weight: 700; font-size: 1.4rem; color: var(--secondary); }
+.profile-stat .lbl{ font-size: .78rem; color: var(--text-faint); }
+
+/* ---- Modal / toast tweaks ---- */
+.modal-content{ border-radius: var(--r-lg); border: none; box-shadow: var(--shadow-lg); }
+.toast{ border-radius: var(--r-md); border: none; box-shadow: var(--shadow-md); }
+
+/* ---- Form switch / checkbox ---- */
+.form-check-input:checked{ background-color: var(--primary); border-color: var(--primary); }
+.form-check-input:focus{ box-shadow: 0 0 0 3px rgba(var(--primary-rgb),.15); }
+
+/* ---- Filter bar ---- */
+.filter-bar{
+  background: #fff; border: 1px solid var(--border); border-radius: var(--r-lg); padding: 1.1rem 1.3rem;
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+}
+
+/* ---- Select premium ---- */
+.select-premium{
+  border-radius: var(--r-sm); border: 1.5px solid var(--border); padding: .6rem 1rem; font-size: .88rem;
+  background: #fff; color: var(--text);
+}
+.select-premium:focus{ border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(var(--primary-rgb),.12); }
+
+/* ---- Avatar upload edit ---- */
+.avatar-edit-btn{
+  position: absolute; bottom: 0; right: calc(50% - 56px); width: 32px; height: 32px; border-radius: 50%;
+  background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center;
+  border: 3px solid #fff; font-size: .78rem; cursor: pointer;
+}
+
+/* ---- Feature icon box ---- */
+.feature-icon{
+  width: 60px; height: 60px; border-radius: 18px; display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; color: #fff; margin-bottom: 22px;
+  box-shadow: 0 12px 24px rgba(19,34,56,.15);
+}
+
+/* ---- Detected-condition badge with icon ---- */
+.condition-badge{
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: var(--r-md);
+  background: var(--bg-alt); font-weight: 600; font-size: .86rem; color: var(--secondary);
+}
+
+/* ---- Login/Register floating shapes ---- */
+.shape{ position: absolute; border-radius: 50%; opacity: .5; }
+
+/* ---- Small utility for admin severity legend ---- */
+.legend-dot{ width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 6px; }

@@ -1,0 +1,1050 @@
+{% extends "app_base.html" %}
+{% block title %}Analisis Wajah — AcneCare{% endblock %}
+
+{% block app_content %}
+<!-- Style Tambahan Khusus Halaman Analisis Hijau Aesthetic -->
+<style>
+  .analysis-wrapper {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+  }
+
+  .analysis-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #e8f5ec;
+    color: #1b4332;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .analysis-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  @media (max-width: 992px) {
+    .analysis-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Card Upload Modern */
+  .acne-card {
+    background: #ffffff;
+    border: 1px solid #e1ebe5;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 10px 30px -10px rgba(45, 106, 79, 0.07);
+  }
+
+  .interactive-card {
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  }
+
+  .interactive-card:hover,
+  .interactive-card:focus-within {
+    transform: translateY(-6px);
+    border-color: #b7d5c5;
+    box-shadow: 0 16px 36px -12px rgba(45, 106, 79, 0.16);
+  }
+
+  /* Dropzone Custom */
+  .acne-dropzone {
+    border: 2px dashed #b7d5c5;
+    background: #f8faf8;
+    border-radius: 20px;
+    padding: 44px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: block;
+    margin-bottom: 0;
+  }
+
+  .acne-dropzone:hover, .acne-dropzone.dragover {
+    border-color: #2d6a4f;
+    background: #edf6f0;
+  }
+
+  @keyframes floatBounce {
+    0%, 100% {
+      transform: translateY(0);
+      box-shadow: 0 10px 22px rgba(45, 106, 79, 0.28);
+    }
+    50% {
+      transform: translateY(-9px);
+      box-shadow: 0 18px 28px rgba(45, 106, 79, 0.16);
+    }
+  }
+
+  .dropzone-circle-icon {
+    width: 72px;
+    height: 72px;
+    background: #2d6a4f;
+    color: #ffffff;
+    font-size: 2rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    animation: floatBounce 2.6s ease-in-out infinite;
+  }
+
+  .badge-format {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #2d6a4f;
+    background: #eef6f1;
+    padding: 5px 12px;
+    border-radius: 8px;
+    margin: 0 3px;
+  }
+
+  /* Tombol Dropdown Unggah Foto */
+  .upload-dropdown-container {
+    position: relative;
+    display: inline-block;
+    margin-top: 4px;
+  }
+
+  .btn-acne-primary {
+    background: linear-gradient(135deg, #2d6a4f 0%, #1b4332 100%);
+    color: #ffffff;
+    border: none;
+    font-weight: 700;
+    border-radius: 16px;
+    padding: 13px 36px;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 6px 20px rgba(45, 106, 79, 0.28);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .btn-acne-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #235841 0%, #143527 100%);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(45, 106, 79, 0.35);
+  }
+
+  .btn-acne-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Menu Pilihan Unggah (Dropdown) */
+  .upload-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    border: 1px solid #e1ebe5;
+    width: 220px;
+    padding: 8px;
+    display: none;
+    z-index: 50;
+    opacity: 0;
+    transition: all 0.2s ease;
+  }
+
+  .upload-menu.show {
+    display: block;
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  .upload-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 14px;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    color: #1b4332;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s;
+  }
+
+  .upload-menu-item:hover {
+    background: #eef6f1;
+    color: #2d6a4f;
+  }
+
+  /* Preview Section */
+  .preview-wrapper {
+    position: relative;
+    display: inline-block;
+  }
+
+  .preview-wrapper img {
+    max-height: 360px;
+    width: auto;
+    max-width: 100%;
+    border-radius: 18px;
+    border: 3px solid #d8f3dc;
+    box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.12);
+  }
+
+  .btn-remove-preview {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    border: none;
+    color: #dc2626;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .btn-remove-preview:hover {
+    transform: scale(1.1);
+  }
+
+  /* Tips List */
+  .tips-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .tips-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.88rem;
+    color: #4b5563;
+    line-height: 1.45;
+  }
+
+  .tips-icon-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #2d6a4f;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* Modal Umum / Overlay */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+
+  /* Modal Pop-up Panduan Posisi Foto */
+  .guide-modal-content {
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 28px 26px 26px;
+    max-width: 480px;
+    width: 92%;
+    max-height: 94vh;
+    overflow-y: auto;
+    text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+    animation: modalPopIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes modalPopIn {
+    0% { transform: scale(0.9); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .guide3d-box {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto 10px;
+    background: #e8f5ec;
+    border: 3px solid #b7d5c5;
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .guide3d-box canvas {
+    position: absolute;
+    inset: 0;
+  }
+
+  .guide3d-caption {
+    min-height: 2.6em;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #1b4332;
+    line-height: 1.4;
+    margin: 0 0 6px;
+  }
+
+  @keyframes phonePoseAnim {
+    0%, 100% {
+      transform: rotate(0deg) translateY(0);
+    }
+    50% {
+      transform: rotate(-6deg) translateY(-2px);
+    }
+  }
+
+  .animated-face-svg {
+    animation: phonePoseAnim 2.8s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animated-face-svg, .dropzone-circle-icon { animation: none; }
+  }
+
+  .guide-steps-list {
+    text-align: left;
+    background: #f8faf8;
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin: 14px 0 18px;
+    font-size: 0.85rem;
+    color: #334155;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .guide-step-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .guide-step-num {
+    width: 22px;
+    height: 22px;
+    background: #2d6a4f;
+    color: white;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .btn-guide-reopen {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-top: 10px;
+    color: #2d6a4f;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  /* Modal Scanning / Loading */
+  .modal-dialog-custom {
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 36px 30px;
+    max-width: 440px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+
+  .scanning-ring-box {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .scanning-ring-box img {
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .scanning-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px dashed #2d6a4f;
+    animation: ringSpin 7s linear infinite;
+  }
+
+  @keyframes ringSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  .progress-track {
+    height: 7px;
+    background: #e5ede8;
+    border-radius: 100px;
+    overflow: hidden;
+    margin: 20px 0;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #52b788, #2d6a4f);
+    width: 20%;
+    transition: width 0.4s ease;
+  }
+
+  /* Modal Kamera Langsung (Pop-up Standar Sudut 45°) */
+  .cam-dialog { 
+    background: #ffffff; 
+    border-radius: 28px; 
+    padding: 28px 24px; 
+    width: min(94vw, 520px); 
+    max-height: 94vh; 
+    overflow: auto; 
+    text-align: center; 
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+  }
+  .cam-header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #edf2ef;
+    padding-bottom: 12px;
+  }
+  .cam-stage { 
+    position: relative; 
+    display: block; 
+    width: 100%;
+    border-radius: 20px; 
+    overflow: hidden; 
+    background: #0f172a; 
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.15);
+  }
+  .cam-stage video { 
+    display: block; 
+    width: 100%; 
+    height: auto; 
+    max-height: 52vh; 
+    object-fit: cover;
+  }
+  .cam-stage video.mirrored { transform: scaleX(-1); }
+  .cam-guide { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .cam-guide.flipped { transform: scaleX(-1); }
+  .cam-guide .g-line { fill: none; stroke: rgba(255, 255, 255, 0.95); stroke-width: 2.5; stroke-dasharray: 7 6; vector-effect: non-scaling-stroke; }
+  .cam-guide .g-axis { fill: none; stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.5; stroke-dasharray: 3 5; vector-effect: non-scaling-stroke; }
+  
+  .cam-footer-section {
+    background: #f8faf8;
+    border-radius: 18px;
+    padding: 14px 16px;
+    margin-top: 16px;
+    border: 1px solid #e1ebe5;
+  }
+  .cam-hint { font-size: 0.84rem; color: #334155; margin: 0 0 4px; line-height: 1.5; font-weight: 500; }
+  .cam-note { font-size: 0.74rem; color: #64748b; margin: 0 0 14px; }
+  .cam-error { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 12px; padding: 10px 14px; font-size: 0.82rem; margin: 10px 0; text-align: left; }
+  
+  .cam-buttons { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .btn-cam-primary {
+    background: linear-gradient(135deg, #2d6a4f 0%, #1b4332 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    padding: 11px 24px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(45, 106, 79, 0.25);
+    transition: all 0.2s;
+  }
+  .btn-cam-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(45, 106, 79, 0.32);
+  }
+  .btn-cam-ghost { background: #f1f5f9; color: #334155; border: none; border-radius: 14px; padding: 11px 16px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: background 0.2s; }
+  .btn-cam-ghost:hover { background: #e2e8f0; }
+</style>
+
+<!-- POP-UP PANDUAN POSISI FOTO (Standar Dataset Klinis 45°) -->
+<div class="modal-overlay" id="introGuideModal" role="dialog" aria-modal="true" aria-label="Panduan posisi pengambilan foto">
+  <div class="guide-modal-content">
+    <span class="analysis-eyebrow" style="margin-bottom: 8px;">Standar Dataset Klinis (45°)</span>
+
+    <div class="guide3d-box" id="guide3d">
+      <svg class="animated-face-svg" id="guide3d-fallback" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 120px; height: 120px;" aria-hidden="true">
+        <circle cx="32" cy="32" r="26" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="2"/>
+        <path d="M24 22C24 17.5817 27.5817 14 32 14C36.4183 14 40 17.5817 40 22V36C40 40.4183 36.4183 44 32 44C27.5817 44 24 40.4183 24 36V22Z" fill="#2d6a4f"/>
+        <circle cx="35" cy="24" r="1.5" fill="#e8f5ec"/>
+        <path d="M36 30C35 31 33 31 32 30" stroke="#e8f5ec" stroke-width="1.2" stroke-linecap="round"/>
+        <rect x="14" y="26" width="10" height="18" rx="2" fill="#1b4332" stroke="#ffffff" stroke-width="1" transform="rotate(-15 19 35)"/>
+        <rect x="16" y="28" width="6" height="12" rx="1" fill="#52b788" transform="rotate(-15 19 35)"/>
+        <path d="M24 32L29 30" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="1 2"/>
+      </svg>
+    </div>
+    <p class="guide3d-caption" id="guide3d-caption" aria-live="polite">Miringkan wajah sekitar 45° ke samping agar area pipi tersorot jelas.</p>
+
+    <h3 style="font-size: 1.2rem; font-weight: 800; color: #102a1e; margin-bottom: 6px;">Posisi Pengambilan Foto Optimal</h3>
+    <p style="font-size: 0.84rem; color: #64748b; line-height: 1.5; margin-bottom: 0;">
+      Model AI dilatih berdasarkan standar klinis (fokus pada setengah wajah / sudut 45°) untuk mendeteksi tingkat keparahan jerawat secara akurat.
+    </p>
+
+    <div class="guide-steps-list">
+      <div class="guide-step-item">
+        <span class="guide-step-num">1</span>
+        <span>Pencahayaan terang merata tanpa bayangan gelap di pipi.</span>
+      </div>
+      <div class="guide-step-item">
+        <span class="guide-step-num">2</span>
+        <span>Posisikan wajah miring 45° menghadap sisi samping.</span>
+      </div>
+      <div class="guide-step-item">
+        <span class="guide-step-num">3</span>
+        <span>Pastikan rambut diikat ke belakang agar pipi &amp; dahi bersih dari halangan.</span>
+      </div>
+    </div>
+
+    <button type="button" class="btn-acne-primary" id="btn-close-intro-guide" style="width: 100%; border-radius: 14px;">
+      Saya Mengerti, Lanjutkan
+    </button>
+  </div>
+</div>
+
+<div class="analysis-wrapper">
+  
+  <!-- Header Halaman -->
+  <div style="margin-bottom: 28px;">
+    <div class="analysis-eyebrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      Skrining Standar Klinis
+    </div>
+    <h1 style="font-size: 2rem; font-weight: 800; color: #102a1e; margin-bottom: 6px; letter-spacing: -0.02em;">Unggah Foto Sisi Wajah (45°)</h1>
+    <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 0;">Gunakan sudut miring 45 derajat sesuai standar dataset klinis agar analisis tingkat keparahan jerawat pada pipi menghasilkan akurasi optimal.</p>
+    <button type="button" class="btn-guide-reopen" id="btn-show-guide">Lihat panduan foto</button>
+  </div>
+
+  <div class="analysis-grid">
+    
+    <!-- Kolom Kiri: Form Upload -->
+    <div>
+      <div class="acne-card interactive-card">
+        <form method="POST" action="{{ url_for('analysis.upload') }}" enctype="multipart/form-data" id="upload-form">
+          
+          <!-- Dropzone State: Kosong -->
+          <div class="acne-dropzone" id="dropzone">
+            <div id="dropzone-empty">
+              <div class="dropzone-circle-icon">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
+              </div>
+              <h3 style="font-size: 1.15rem; font-weight: 700; color: #1e293b; margin-bottom: 6px;">Tarik &amp; letakkan foto sudut 45° di sini</h3>
+              <p style="color: #64748b; font-size: 0.88rem; margin-bottom: 16px;">atau gunakan kamera langsung di bawah</p>
+              
+              <!-- Tombol Unggah Foto dengan Dropdown Pilihan -->
+              <div class="upload-dropdown-container">
+                <button type="button" class="btn-acne-primary" id="btn-upload-dropdown" style="padding: 10px 24px; font-size: 0.88rem; border-radius: 14px;" aria-haspopup="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span>Unggah Foto Samping</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+
+                <!-- Menu Pilihan (Dropdown) -->
+                <div class="upload-menu" id="uploadMenu">
+                  <button type="button" class="upload-menu-item" id="menu-choose-file">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    Pilih dari File
+                  </button>
+                  <button type="button" class="upload-menu-item" id="menu-open-camera">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    Buka Kamera Samping (45°)
+                  </button>
+                </div>
+              </div>
+
+              <div style="margin-top: 24px;">
+                <span class="badge-format">PNG</span>
+                <span class="badge-format">JPG</span>
+                <span class="badge-format">JPEG</span>
+              </div>
+              <p style="font-size: 0.75rem; color: #94a3b8; margin-top: 10px; margin-bottom: 0;">Ukuran gambar maksimal 8 MB</p>
+            </div>
+
+            <!-- Dropzone State: Preview -->
+            <div id="dropzone-preview" style="display: none; text-align: center;">
+              <div class="preview-wrapper">
+                <img id="preview-img" src="" alt="Pratinjau Foto Wajah">
+                <button type="button" class="btn-remove-preview" id="btn-remove-img" title="Hapus foto">✕</button>
+              </div>
+              <p id="preview-filename" style="color: #1e293b; font-weight: 600; font-size: 0.9rem; margin-top: 14px; margin-bottom: 4px;"></p>
+              <p style="color: #64748b; font-size: 0.82rem; margin-bottom: 0;">Foto sisi wajah siap diproses. Klik tombol di bawah untuk memulai analisis.</p>
+            </div>
+          </div>
+
+          <!-- Input File Asli Backend Flask -->
+          <input type="file" id="image-input" name="image" accept=".jpg,.jpeg,.png" required style="display:none;">
+          <input type="file" id="native-camera-input" accept="image/*" capture="user" style="display:none;">
+
+          <!-- Tombol Mulai Analisis -->
+          <div style="text-align: center; margin-top: 24px;">
+            <button type="submit" id="submit-btn" class="btn-acne-primary" style="width: 100%; max-width: 320px;" disabled>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              <span>Mulai Analisis dengan AI</span>
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- Kolom Kanan: Panduan Foto -->
+    <div>
+      <div class="acne-card interactive-card">
+        <h3 style="font-size: 1.05rem; font-weight: 700; color: #1b4332; margin-bottom: 18px; display: flex; align-items: center; gap: 8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"/></svg>
+          Tips Sudut Samping (45°)
+        </h3>
+
+        <ul class="tips-list" style="margin-bottom: 24px;">
+          <li class="tips-item">
+            <span class="tips-icon-check">✓</span>
+            <span>Miringkan wajah ke kanan/kiri sekitar 45 derajat agar area pipi tersorot penuh.</span>
+          </li>
+          <li class="tips-item">
+            <span class="tips-icon-check">✓</span>
+            <span>Gunakan pencahayaan merata (menghadap sumber cahaya alami/lampu).</span>
+          </li>
+          <li class="tips-item">
+            <span class="tips-icon-check">✓</span>
+            <span>Pastikan wajah bersih dari makeup tebal dan rambut tersibak ke belakang.</span>
+          </li>
+          <li class="tips-item">
+            <span class="tips-icon-check">✓</span>
+            <span>Jaga jarak kamera sekitar 30–40 cm agar fokus tetap tajam pada area pipi.</span>
+          </li>
+        </ul>
+
+        <!-- Kotak Informasi Privasi Terlindungi -->
+        <div style="padding: 14px 16px; background: #eef6f1; border-radius: 14px; border-left: 3px solid #2d6a4f;">
+          <div style="font-weight: 700; color: #1b4332; font-size: 0.82rem;">Privasi Terlindungi</div>
+          <div style="font-size: 0.76rem; color: #52796f; margin-top: 2px; line-height: 1.4;">
+            Foto hanya diproses untuk inferensi model CNN &amp; KBS AcneCare, tidak disebarluaskan.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal Kamera Langsung (Pop-up Standar) -->
+<div class="modal-overlay" id="cameraModal" role="dialog" aria-modal="true" aria-label="Ambil foto dengan kamera">
+  <div class="cam-dialog">
+    <div class="cam-header-section">
+      <div style="text-align: left;">
+        <h3 style="font-size: 1.15rem; font-weight: 800; color: #102a1e; margin: 0 0 2px;">Kamera Skrining Wajah (45°)</h3>
+        <p style="font-size: 0.78rem; color: #64748b; margin: 0;">Posisikan sisi wajah miring menghadap garis panduan</p>
+      </div>
+      <button type="button" class="btn-cam-ghost" id="btn-cam-close" style="padding: 6px 14px;">Tutup</button>
+    </div>
+
+    <div>
+      <div class="cam-stage" id="cam-stage">
+        <video id="cam-video" autoplay playsinline muted></video>
+        <svg class="cam-guide" id="cam-guide" aria-hidden="true">
+          <g id="guide-half">
+            <path id="guide-halfpath" class="g-line"/>
+            <line id="guide-axis" class="g-axis"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="cam-error" id="cam-error"></div>
+
+    <div class="cam-footer-section">
+      <p class="cam-hint" id="cam-hint" style="text-align: center;">Miringkan wajah sekitar 45°. Sejajarkan batang hidung dengan garis panduan agar area pipi tersorot optimal.</p>
+      <p class="cam-note" style="text-align: center;">Foto bersifat privat dan tidak akan dikirim sebelum Anda menekan tombol Analisis.</p>
+    </div>
+
+    <div class="cam-buttons">
+      <button type="button" class="btn-cam-primary" id="btn-cam-shot">Jepret Foto Samping</button>
+      <button type="button" class="btn-cam-ghost" id="btn-cam-switch">Ganti Kamera</button>
+      <button type="button" class="btn-cam-ghost" id="btn-guide-flip">Balik Sisi</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Loading Animasi Saat Memproses AI -->
+<div class="modal-overlay" id="loadingModal">
+  <div class="modal-dialog-custom">
+    <div class="scanning-ring-box">
+      <span class="scanning-ring"></span>
+      <img id="modal-img-preview" src="" alt="Scanning">
+    </div>
+    <h3 style="font-size: 1.2rem; font-weight: 800; color: #102a1e; margin-bottom: 6px;">Menganalisis Kulit Wajahmu…</h3>
+    <p style="font-size: 0.82rem; color: #64748b; margin-bottom: 0;">Sistem sedang memvalidasi wajah (MediaPipe) lalu menjalankan inferensi CNN.</p>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div style="text-align: left; font-size: 0.8rem; color: #64748b; margin-top: 14px; line-height: 1.9;" id="statusSteps">
+      <div id="st1" style="color: #1b4332; font-weight: 700;">● Memvalidasi struktur wajah (MediaPipe)</div>
+      <div id="st2">○ Mengekstraksi fitur visual citra</div>
+      <div id="st3">○ Mengklasifikasi keparahan &amp; tipe sebum</div>
+      <div id="st4">○ Menyusun rekomendasi KBS</div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/three.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/panduan-3d.js') }}"></script>
+
+<script>
+  const dropzone = document.getElementById('dropzone');
+  const input = document.getElementById('image-input');
+  const empty = document.getElementById('dropzone-empty');
+  const preview = document.getElementById('dropzone-preview');
+  const previewImg = document.getElementById('preview-img');
+  const previewName = document.getElementById('preview-filename');
+  const removeBtn = document.getElementById('btn-remove-img');
+  const submitBtn = document.getElementById('submit-btn');
+  const uploadForm = document.getElementById('upload-form');
+  const loadingModal = document.getElementById('loadingModal');
+  const modalImgPreview = document.getElementById('modal-img-preview');
+  const progressFill = document.getElementById('progressFill');
+
+  // ---------- Pop-up panduan (animasi 3D) ----------
+  const introGuideModal = document.getElementById('introGuideModal');
+  const closeIntroBtn = document.getElementById('btn-close-intro-guide');
+  const showGuideBtn = document.getElementById('btn-show-guide');
+  const guideBox = document.getElementById('guide3d');
+  const guideFallback = document.getElementById('guide3d-fallback');
+  const guideCaption = document.getElementById('guide3d-caption');
+  const GUIDE_SEEN_KEY = 'acnecare_guide_seen';
+  let guide3d = null;
+  let guide3dTried = false;
+
+  function openIntroGuide() {
+    introGuideModal.style.display = 'flex';
+    if (!guide3dTried) {
+      guide3dTried = true;
+      if (window.AcneGuide3D) {
+        guide3d = window.AcneGuide3D.mount(guideBox, { captionEl: guideCaption });
+        if (guide3d) guideFallback.style.display = 'none';
+      }
+    }
+    if (guide3d) guide3d.start();
+  }
+
+  function closeIntroGuide() {
+    introGuideModal.style.display = 'none';
+    if (guide3d) guide3d.stop();
+    try { sessionStorage.setItem(GUIDE_SEEN_KEY, '1'); } catch (e) {}
+  }
+
+  closeIntroBtn.addEventListener('click', closeIntroGuide);
+  showGuideBtn.addEventListener('click', openIntroGuide);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && introGuideModal.style.display === 'flex') closeIntroGuide();
+  });
+  let guideSeen = false;
+  try { guideSeen = sessionStorage.getItem(GUIDE_SEEN_KEY) === '1'; } catch (e) {}
+  if (!guideSeen) openIntroGuide();
+
+  // ---------- Dropdown tombol "Unggah Foto" ----------
+  const uploadDropdownBtn = document.getElementById('btn-upload-dropdown');
+  const uploadMenu = document.getElementById('uploadMenu');
+  const menuChooseFile = document.getElementById('menu-choose-file');
+
+  uploadDropdownBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    uploadMenu.classList.toggle('show');
+  });
+
+  document.addEventListener('click', () => {
+    uploadMenu.classList.remove('show');
+  });
+
+  menuChooseFile.addEventListener('click', () => {
+    input.click();
+    uploadMenu.classList.remove('show');
+  });
+
+  // ---------- Pratinjau & drag-drop ----------
+  function showPreview(file) {
+    if (!file) return;
+    if (!file.type.match('image.*')) {
+      alert('Pilih file berformat gambar (PNG, JPG, JPEG).');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = e => {
+      previewImg.src = e.target.result;
+      modalImgPreview.src = e.target.result;
+      previewName.textContent = file.name;
+      empty.style.display = 'none';
+      preview.style.display = 'block';
+      submitBtn.removeAttribute('disabled');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  input.addEventListener('change', () => {
+    if (input.files.length > 0) showPreview(input.files[0]);
+  });
+
+  ['dragenter', 'dragover'].forEach(evt => {
+    dropzone.addEventListener(evt, e => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+  });
+
+  ['dragleave', 'drop'].forEach(evt => {
+    dropzone.addEventListener(evt, e => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+    });
+  });
+
+  dropzone.addEventListener('drop', e => {
+    const file = e.dataTransfer.files[0];
+    if (file) {
+      input.files = e.dataTransfer.files;
+      showPreview(file);
+    }
+  });
+
+  removeBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    input.value = '';
+    previewImg.src = '';
+    preview.style.display = 'none';
+    empty.style.display = 'block';
+    submitBtn.setAttribute('disabled', 'true');
+  });
+
+  uploadForm.addEventListener('submit', () => {
+    loadingModal.style.display = 'flex';
+    
+    let width = 25;
+    const progressTimer = setInterval(() => {
+      if (width < 90) {
+        width += 15;
+        progressFill.style.width = width + '%';
+        if (width >= 45) document.getElementById('st2').innerHTML = '● Mengekstraksi fitur visual citra';
+        if (width >= 65) document.getElementById('st3').innerHTML = '● Mengklasifikasi keparahan & tipe sebum';
+        if (width >= 85) document.getElementById('st4').innerHTML = '● Menyusun rekomendasi KBS';
+      } else {
+        clearInterval(progressTimer);
+      }
+    }, 500);
+  });
+</script>
+
+<script>
+  (function () {
+    const MAX_SIDE = 1600;
+
+    const mainInput = document.getElementById('image-input');
+    const menuOpenCamera = document.getElementById('menu-open-camera');
+    const nativeInput = document.getElementById('native-camera-input');
+    
+    const modal = document.getElementById('cameraModal');
+    const stage = document.getElementById('cam-stage');
+    const video = document.getElementById('cam-video');
+    const errBox = document.getElementById('cam-error');
+    const shotBtn = document.getElementById('btn-cam-shot');
+    const closeBtn = document.getElementById('btn-cam-close');
+    const switchBtn = document.getElementById('btn-cam-switch');
+    const flipBtn = document.getElementById('btn-guide-flip');
+    const guideSvg = document.getElementById('cam-guide');
+    const gHalfPath = document.getElementById('guide-halfpath');
+    const gAxis = document.getElementById('guide-axis');
+
+    let stream = null;
+    let facing = 'user';
+
+    function layoutGuide() {
+      const W = stage.clientWidth, H = stage.clientHeight;
+      if (!W || !H) return;
+      guideSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      const h = 0.8 * H, ry = h / 2, cy = 0.47 * H;
+      const rx = 0.5 * h;
+      const x0 = W / 2 - 0.45 * rx;
+      gHalfPath.setAttribute('d', 'M ' + x0 + ' ' + (cy - ry) + ' A ' + rx + ' ' + ry + ' 0 0 1 ' + x0 + ' ' + (cy + ry) + ' Z');
+      gAxis.setAttribute('x1', x0); gAxis.setAttribute('x2', x0);
+      gAxis.setAttribute('y1', cy - ry - 10); gAxis.setAttribute('y2', cy + ry + 10);
+    }
+
+    function showError(msg) {
+      errBox.textContent = msg;
+      errBox.style.display = 'block';
+    }
+
+    function errorMessage(err) {
+      switch (err && err.name) {
+        case 'NotAllowedError':
+        case 'SecurityError':
+          return 'Izin kamera ditolak. Periksa pengaturan izin browser Anda.';
+        case 'NotFoundError':
+        case 'DevicesNotFoundError':
+          return 'Kamera tidak terdeteksi pada perangkat ini.';
+        default:
+          return 'Tidak dapat mengakses kamera perangkat.';
+      }
+    }
+
+    function stopCamera() {
+      if (stream) {
+        stream.getTracks().forEach(t => t.stop());
+        stream = null;
+      }
+      video.srcObject = null;
+    }
+
+    async function startCamera() {
+      errBox.style.display = 'none';
+      stopCamera();
+      if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        closeCamera();
+        nativeInput.click();
+        return;
+      }
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 960 } },
+          audio: false
+        });
+        video.srcObject = stream;
+        video.classList.toggle('mirrored', facing === 'user');
+        await video.play();
+        layoutGuide();
+      } catch (err) {
+        showError(errorMessage(err));
+      }
+    }
+
+    function openCamera() {
+      modal.style.display = 'flex';
+      layoutGuide();
+      startCamera();
+    }
+
+    function closeCamera() {
+      stopCamera();
+      modal.style.display = 'none';
+    }
+
+    function setFile(file) {
+      try {
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        mainInput.files = dt.files;
+      } catch (e) {
+        alert('Gagal memuat file foto.');
+        return;
+      }
+      showPreview(file);
+    }
+
+    function capture() {
+      if (!stream || !video.videoWidth) {
+        showError('Kamera belum siap sepenuhnya.');
+        return;
+      }
+      const vw = video.videoWidth, vh = video.videoHeight;
+      const scale = Math.min(1, MAX_SIDE / Math.max(vw, vh));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(vw * scale);
+      canvas.height = Math.round(vh * scale);
+      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob(blob => {
+        if (!blob) { showError('Gagal mengambil gambar.'); return; }
+        setFile(new File([blob], 'selfie_side_' + Date.now() + '.jpg', { type: 'image/jpeg' }));
+        closeCamera();
+      }, 'image/jpeg', 0.92);
+    }
+
+    menuOpenCamera.addEventListener('click', openCamera);
+    closeBtn.addEventListener('click', closeCamera);
+    shotBtn.addEventListener('click', capture);
+    switchBtn.addEventListener('click', () => {
+      facing = facing === 'user' ? 'environment' : 'user';
+      startCamera();
+    });
+    flipBtn.addEventListener('click', () => guideSvg.classList.toggle('flipped'));
+    video.addEventListener('loadedmetadata', layoutGuide);
+    if (window.ResizeObserver) new ResizeObserver(layoutGuide).observe(stage);
+    window.addEventListener('resize', layoutGuide);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.style.display === 'flex') closeCamera(); });
+    window.addEventListener('beforeunload', stopCamera);
+    uploadForm.addEventListener('submit', stopCamera);
+
+    nativeInput.addEventListener('change', () => {
+      const f = nativeInput.files[0];
+      if (!f) return;
+      const ext = f.type === 'image/png' ? 'png' : 'jpg';
+      setFile(new File([f], 'selfie_side_' + Date.now() + '.' + ext, { type: f.type }));
+      nativeInput.value = '';
+    });
+  })();
+</script>
+{% endblock %}

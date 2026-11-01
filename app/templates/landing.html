@@ -1,0 +1,605 @@
+{% extends "base.html" %}
+{% block title %}AcneCare — AI Skin & Acne Diagnostic Assistant{% endblock %}
+
+{% block content %}
+<!-- Google Fonts, Bootstrap Icons & Tailwind CDN -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  :root {
+    --acne-forest: #1b4332;
+    --acne-emerald: #2d6a4f;
+    --acne-mint: #d8f3dc;
+    --acne-cream: #fbfbf9;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 105px;
+  }
+
+  body {
+    background-color: var(--acne-cream);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #1f2937;
+    overflow-x: hidden;
+  }
+
+  .font-display {
+    font-family: 'Outfit', sans-serif;
+  }
+
+  /* Animasi Laser Scan */
+  @keyframes scan-laser {
+    0% { top: 6%; opacity: 0.2; }
+    50% { top: 88%; opacity: 0.9; }
+    100% { top: 6%; opacity: 0.2; }
+  }
+
+  .animate-scan {
+    animation: scan-laser 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  /* Glassmorphism */
+  .glass-hud {
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  /* Sembunyikan scrollbar bawaan agar pill strip mobile bersih */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Bubble Nav Styling */
+  .nav-bubble-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #4b5563;
+    white-space: nowrap;
+    text-decoration: none !important;
+    border: 1px solid transparent;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (min-width: 768px) {
+    .nav-bubble-pill {
+      padding: 7px 18px;
+      font-size: 0.88rem;
+    }
+  }
+
+  .nav-bubble-pill:hover {
+    color: #1b4332;
+    background-color: rgba(216, 243, 220, 0.45);
+    text-decoration: none !important;
+  }
+
+  .nav-bubble-pill.active {
+    background-color: #d8f3dc !important;
+    color: #1b4332 !important;
+    font-weight: 700 !important;
+    border-color: rgba(45, 106, 79, 0.2) !important;
+    box-shadow: 0 4px 12px rgba(45, 106, 79, 0.12);
+    transform: scale(1.02);
+    text-decoration: none !important;
+  }
+</style>
+
+<div class="min-h-screen text-slate-800">
+  <!-- ================= TOP NAVIGATION (RESPONSIF DESKTOP & MOBILE) ================= -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-[#fbfbf9]/95 border-b border-stone-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      
+      <!-- Baris Atas: Logo & Tombol Masuk/Daftar -->
+      <div class="h-16 sm:h-20 flex items-center justify-between">
+        <a href="{{ url_for('main.landing') }}" class="flex items-center gap-2 sm:gap-3 group">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-emerald-700 flex items-center justify-center text-white shadow-md shadow-emerald-900/20 group-hover:scale-105 transition-transform duration-300">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-emerald-100" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-emerald-950">Acne<span class="text-emerald-600">Care</span></span>
+            <span class="hidden sm:inline-block ml-2 text-[10px] font-semibold bg-emerald-100/80 text-emerald-800 px-2 py-0.5 rounded-full uppercase tracking-wider">AI v2.4</span>
+          </div>
+        </a>
+
+        <!-- Menu Desktop (Layar md ke atas) -->
+        <nav class="hidden md:flex items-center gap-2 p-1.5 rounded-full bg-stone-100/80 border border-stone-200/60" id="mainNav">
+          <a href="#beranda" class="nav-bubble-pill active">Beranda</a>
+          <a href="#fitur" class="nav-bubble-pill">Fitur</a>
+          <a href="#tentang" class="nav-bubble-pill">Tentang</a>
+          <a href="#kontak" class="nav-bubble-pill">Kontak</a>
+        </nav>
+
+        <!-- Tombol Aksi Kanan (Aman dari BuildError) -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          {% if current_user.is_authenticated %}
+            <a href="{{ url_for('admin.dashboard') if current_user.is_admin else url_for('analysis.upload') }}" class="text-xs sm:text-sm font-bold text-white bg-emerald-800 hover:bg-emerald-900 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl shadow-lg transition">
+              {{ 'Dashboard Admin' if current_user.is_admin else 'Analisis Wajah' }}
+            </a>
+          {% else %}
+            <a href="{{ url_for('auth.login') }}" class="text-xs sm:text-sm font-semibold text-stone-700 hover:text-emerald-800 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-xl transition">
+              Masuk
+            </a>
+            <a href="{{ url_for('auth.register') }}" class="text-xs sm:text-sm font-bold text-white bg-emerald-800 hover:bg-emerald-900 px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-xl shadow-lg shadow-emerald-900/15 hover:shadow-emerald-900/25 transition duration-200 transform hover:-translate-y-0.5">
+              Daftar Gratis
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Baris Bawah: Menu Gelembung Khusus Layar HP -->
+      <div class="md:hidden pb-3 pt-1 flex justify-center">
+        <nav class="flex items-center gap-1.5 p-1 rounded-full bg-stone-100/90 border border-stone-200/70 overflow-x-auto no-scrollbar max-w-full" id="mobileNav">
+          <a href="#beranda" class="nav-bubble-pill active">Beranda</a>
+          <a href="#fitur" class="nav-bubble-pill">Fitur</a>
+          <a href="#tentang" class="nav-bubble-pill">Tentang</a>
+          <a href="#kontak" class="nav-bubble-pill">Kontak</a>
+        </nav>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION (BERANDA) ================= -->
+  <main id="beranda" class="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-14 sm:pb-20">
+    <div class="grid lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-8 items-center">
+      
+      <!-- Hero Kiri: Deskripsi -->
+      <div class="lg:col-span-6 space-y-5 sm:space-y-7">
+        <div class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-emerald-100/70 border border-emerald-200/80 text-emerald-900 text-[11px] sm:text-xs font-semibold">
+          <span class="flex h-2 w-2 relative">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+          </span>
+          CNN Face Vision + Knowledge-Based Expert Rules
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-stone-900 tracking-tight leading-[1.18] sm:leading-[1.12]">
+          Pahami kondisi kulit wajahmu, <span class="text-emerald-700 underline decoration-emerald-200 decoration-wavy decoration-2">secara presisi.</span>
+        </h1>
+
+        <p class="text-sm sm:text-base lg:text-lg text-stone-600 leading-relaxed font-normal">
+          AcneCare memindai tingkat keparahan jerawat dan tipe sebum kulitmu hanya melalui satu jepretan foto. Dilengkapi kecerdasan buatan berbasis pakar untuk merekomendasikan rangkaian perawatan harian yang dipersonalisasi.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
+          <a href="{{ url_for('auth.login') }}" class="inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-xs sm:text-sm shadow-xl shadow-emerald-950/20 hover:shadow-emerald-950/30 transition transform hover:-translate-y-0.5">
+            <span>Mulai Analisis</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+          <a href="#fitur" class="inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl bg-stone-100 hover:bg-stone-200/70 text-stone-700 font-semibold text-xs sm:text-sm border border-stone-200 transition">
+            <svg class="w-4 h-4 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Alur Kerja</span>
+          </a>
+        </div>
+
+        <div class="pt-5 sm:pt-6 border-t border-stone-200/80 grid grid-cols-3 gap-2 sm:gap-4 text-center sm:text-left">
+          <div>
+            <div class="font-display text-lg sm:text-2xl font-bold text-stone-900">4 Level</div>
+            <div class="text-[10px] sm:text-xs text-stone-500 font-medium">Tingkat Keparahan</div>
+          </div>
+          <div>
+            <div class="font-display text-lg sm:text-2xl font-bold text-emerald-800">MediaPipe</div>
+            <div class="text-[10px] sm:text-xs text-stone-500 font-medium">Validasi Landmark</div>
+          </div>
+          <div>
+            <div class="font-display text-lg sm:text-2xl font-bold text-stone-900">100%</div>
+            <div class="text-[10px] sm:text-xs text-stone-500 font-medium">Aturan Teruji KBS</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= HERO KANAN: WIDGET UPLOAD & SCANNER TAMU ================= -->
+      <div class="lg:col-span-6 relative mt-4 lg:mt-0">
+        <div class="absolute -top-10 -right-10 w-56 sm:w-72 h-56 sm:h-72 bg-emerald-200/40 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute -bottom-10 -left-10 w-56 sm:w-72 h-56 sm:h-72 bg-teal-200/30 rounded-full blur-3xl -z-10"></div>
+
+        <div class="relative bg-slate-950 rounded-3xl p-4 sm:p-7 shadow-2xl border border-slate-800 text-white overflow-hidden">
+          
+          <!-- Top HUD Header -->
+          <div class="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-800/80 mb-4 sm:mb-5">
+            <div class="flex items-center gap-2">
+              <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></div>
+              <span class="text-[11px] sm:text-xs font-mono font-medium text-emerald-400 tracking-wider uppercase">
+                {% if guest_result %}AI SCAN COMPLETED{% else %}AI ROBOT VISION ACTIVE{% endif %}
+              </span>
+            </div>
+            <span class="text-[10px] sm:text-[11px] font-mono text-slate-400 bg-slate-900 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md border border-slate-800">
+              FPS: 60 | CONF: 96.8%
+            </span>
+          </div>
+
+          <!-- KONDISI 1: JIKA HASIL SCAN SUDAH ADA (DIBLUR & DIGEMBOK) -->
+          {% if guest_result %}
+            <div class="relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-900">
+              
+              <!-- Foto Wajah Tamu -->
+              <div class="relative aspect-[4/3] w-full flex items-center justify-center overflow-hidden bg-black">
+                <img src="{{ url_for('analysis.uploaded_file', filename=guest_result.image_filename) }}" alt="Foto Scan Wajah" class="w-full h-full object-cover">
+                <div class="absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_15px_#10b981] animate-scan z-10"></div>
+                <div class="absolute bottom-2.5 left-2.5 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-xl border border-slate-700 text-[10px] font-mono text-emerald-400 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  Face Mesh: Validated (468 pts)
+                </div>
+              </div>
+
+              <!-- Hasil Diagnosa & Rekomendasi di-BLUR -->
+              <div class="p-3 sm:p-4 filter blur-[6px] select-none pointer-events-none opacity-20 space-y-2.5">
+                <div class="grid grid-cols-2 gap-2 sm:gap-3">
+                  <div class="glass-hud p-2.5 sm:p-3 rounded-2xl">
+                    <div class="text-[9px] sm:text-[10px] text-slate-400">Tingkat Keparahan</div>
+                    <div class="text-xs sm:text-sm font-bold text-amber-300">{{ guest_result.severity_label }}</div>
+                  </div>
+                  <div class="glass-hud p-2.5 sm:p-3 rounded-2xl">
+                    <div class="text-[9px] sm:text-[10px] text-slate-400">Jenis Kulit</div>
+                    <div class="text-xs sm:text-sm font-bold text-teal-300">{{ guest_result.skin_type_label }}</div>
+                  </div>
+                </div>
+                <div class="glass-hud p-2.5 rounded-xl text-[10px] text-emerald-300">
+                  Rekomendasi Skincare Terpadu KBS Terdeteksi
+                </div>
+              </div>
+
+              <!-- OVERLAY POPUP GEMBOK INTERAKTIF -->
+              <div class="absolute inset-0 flex items-center justify-center p-3 sm:p-4 z-30 bg-slate-950/80 backdrop-blur-[3px]">
+                <div class="bg-slate-900/95 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 text-center shadow-2xl max-w-sm w-full">
+                  <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-2.5 text-lg sm:text-xl border border-emerald-500/30">
+                    <i class="bi bi-lock-fill"></i>
+                  </div>
+                  <h3 class="font-display font-extrabold text-sm sm:text-base text-white mb-1">Hasil Analisis Selesai! 🎉</h3>
+                  <p class="text-[11px] sm:text-xs text-slate-300 leading-relaxed mb-3.5">
+                    AI berhasil mendiagnosis wajahmu. Masuk atau buat akun gratis sekarang untuk membuka hasil keparahan jerawat, jenis kulit, dan rekomendasi perawatan.
+                  </p>
+                  <div class="flex flex-col gap-2">
+                    <a href="{{ url_for('auth.register') }}" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg transition flex items-center justify-center gap-1.5">
+                      <span>Daftar Gratis untuk Buka</span>
+                      <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a href="{{ url_for('auth.login') }}" class="w-full py-2 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition">
+                      Sudah punya akun? Masuk
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          <!-- KONDISI 2: JIKA BELUM ADA SCAN (TEMPAT TAMU UPLOAD) -->
+          {% else %}
+            <form action="{{ url_for('main.guest_scan') }}" method="POST" enctype="multipart/form-data" id="guestScanForm">
+              
+              <!-- Area Upload Foto -->
+              <div class="relative aspect-[4/3] rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-dashed border-emerald-500/40 flex flex-col items-center justify-center overflow-hidden cursor-pointer group hover:border-emerald-400 transition" onclick="document.getElementById('guestHeroFileInput').click();">
+                
+                <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:24px_24px] opacity-25 pointer-events-none"></div>
+
+                <input type="file" name="image" id="guestHeroFileInput" accept="image/png, image/jpeg, image/jpg" class="hidden" onchange="previewHeroUpload(this)">
+
+                <!-- Tampilan Ajakan Upload -->
+                <div id="heroUploadPlaceholder" class="relative z-10 flex flex-col items-center text-center p-3 sm:p-4">
+                  <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl sm:text-2xl mb-2 sm:mb-3 group-hover:scale-110 transition transform">
+                    <i class="bi bi-camera-fill"></i>
+                  </div>
+                  <h4 class="font-display font-bold text-xs sm:text-sm text-white">Unggah Foto Wajah</h4>
+                  <p class="text-[10px] sm:text-[11px] text-slate-400 mt-1 max-w-[200px] sm:max-w-[220px]">Klik di sini untuk memilih foto JPG, JPEG, atau PNG</p>
+                  <span class="mt-2 sm:mt-3 inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-slate-900 text-emerald-400 text-[9px] sm:text-[10px] font-mono border border-slate-800">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Siap Memindai
+                  </span>
+                </div>
+
+                <!-- Tampilan Preview Foto Dipilih -->
+                <div id="heroUploadPreview" class="hidden absolute inset-0 z-10 flex items-center justify-center bg-black">
+                  <img id="heroPreviewImg" src="" alt="Foto Tamu" class="w-full h-full object-cover">
+                  <div class="absolute inset-0 bg-slate-950/40 backdrop-blur-[1px] flex flex-col items-center justify-center text-center p-3 sm:p-4">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-emerald-500/80 text-white flex items-center justify-center text-base sm:text-lg mb-1.5 sm:mb-2 shadow-lg">
+                      <i class="bi bi-check-lg"></i>
+                    </div>
+                    <span id="heroPreviewName" class="text-xs font-semibold text-white max-w-[180px] sm:max-w-[200px] truncate"></span>
+                    <span class="text-[9px] sm:text-[10px] text-emerald-300 mt-0.5">Klik untuk mengganti foto</span>
+                  </div>
+                </div>
+
+                <!-- Sudut Target HUD -->
+                <div class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 w-3 h-3 sm:w-4 sm:h-4 border-t-2 border-l-2 border-emerald-400/80 pointer-events-none"></div>
+                <div class="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 w-3 h-3 sm:w-4 sm:h-4 border-t-2 border-r-2 border-emerald-400/80 pointer-events-none"></div>
+                <div class="absolute bottom-2.5 left-2.5 sm:bottom-3 sm:left-3 w-3 h-3 sm:w-4 sm:h-4 border-b-2 border-l-2 border-emerald-400/80 pointer-events-none"></div>
+                <div class="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 w-3 h-3 sm:w-4 sm:h-4 border-b-2 border-r-2 border-emerald-400/80 pointer-events-none"></div>
+              </div>
+
+              <!-- Tombol Mulai Scan -->
+              <button type="submit" id="btnSubmitScan" class="w-full mt-3 sm:mt-4 py-2.5 sm:py-3 px-4 sm:px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-900/30 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                <i class="bi bi-magic"></i>
+                <span id="btnSubmitText">Pilih Foto Terlebih Dahulu</span>
+              </button>
+            </form>
+
+            <div class="grid grid-cols-2 gap-2 sm:gap-3 mt-3 sm:mt-4 opacity-50">
+              <div class="glass-hud p-2 sm:p-2.5 rounded-xl">
+                <div class="text-[9px] sm:text-[10px] text-slate-400">Tingkat Keparahan</div>
+                <div class="text-[11px] sm:text-xs font-bold text-slate-300 mt-0.5">Menunggu Citra...</div>
+              </div>
+              <div class="glass-hud p-2 sm:p-2.5 rounded-xl">
+                <div class="text-[9px] sm:text-[10px] text-slate-400">Jenis Kulit</div>
+                <div class="text-[11px] sm:text-xs font-bold text-slate-300 mt-0.5">Menunggu Citra...</div>
+              </div>
+            </div>
+          {% endif %}
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ================= SECTION 1: FITUR / ALUR KERJA ================= -->
+  <section class="py-14 sm:py-20 bg-white border-t border-stone-200/60" id="fitur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      
+      <div class="max-w-2xl mb-10 sm:mb-14">
+        <span class="text-[11px] sm:text-xs font-bold text-emerald-800 uppercase tracking-widest bg-emerald-100/70 px-3 py-1 rounded-full">Fitur &amp; Alur Sistem</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-stone-900 mt-3 tracking-tight">
+          Dari unggah foto hingga rekomendasi terarah dalam 4 langkah.
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="p-5 sm:p-6 rounded-3xl bg-stone-50 border border-stone-200/70 hover:border-emerald-500/40 transition duration-300 hover:shadow-lg hover:shadow-emerald-950/5 group">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white shadow-sm border border-stone-200 flex items-center justify-center font-display font-bold text-base sm:text-lg text-emerald-800 mb-4 sm:mb-5 group-hover:bg-emerald-800 group-hover:text-white transition">
+            01
+          </div>
+          <h3 class="font-display font-bold text-base sm:text-lg text-stone-900 mb-1.5 sm:mb-2">Unggah Foto Wajah</h3>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Mendukung format berkas JPG, JPEG, atau PNG. Sistem otomatis memvalidasi kejelasan dan ukuran berkas sebelum analisis dimulai.
+          </p>
+        </div>
+
+        <div class="p-5 sm:p-6 rounded-3xl bg-stone-50 border border-stone-200/70 hover:border-emerald-500/40 transition duration-300 hover:shadow-lg hover:shadow-emerald-950/5 group">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white shadow-sm border border-stone-200 flex items-center justify-center font-display font-bold text-base sm:text-lg text-emerald-800 mb-4 sm:mb-5 group-hover:bg-emerald-800 group-hover:text-white transition">
+            02
+          </div>
+          <h3 class="font-display font-bold text-base sm:text-lg text-stone-900 mb-1.5 sm:mb-2">Validasi MediaPipe</h3>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            MediaPipe Face Detection memastikan gambar memuat struktur wajah asli dan posisi pencahayaan yang cukup sebelum dipindai.
+          </p>
+        </div>
+
+        <div class="p-5 sm:p-6 rounded-3xl bg-stone-50 border border-stone-200/70 hover:border-emerald-500/40 transition duration-300 hover:shadow-lg hover:shadow-emerald-950/5 group">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white shadow-sm border border-stone-200 flex items-center justify-center font-display font-bold text-base sm:text-lg text-emerald-800 mb-4 sm:mb-5 group-hover:bg-emerald-800 group-hover:text-white transition">
+            03
+          </div>
+          <h3 class="font-display font-bold text-base sm:text-lg text-stone-900 mb-1.5 sm:mb-2">Klasifikasi CNN</h3>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Dua model deep learning bekerja simultan: satu mengklasifikasi tingkat keparahan jerawat, model kedua mengidentifikasi tipe sebum kulit.
+          </p>
+        </div>
+
+        <div class="p-5 sm:p-6 rounded-3xl bg-stone-50 border border-stone-200/70 hover:border-emerald-500/40 transition duration-300 hover:shadow-lg hover:shadow-emerald-950/5 group">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white shadow-sm border border-stone-200 flex items-center justify-center font-display font-bold text-base sm:text-lg text-emerald-800 mb-4 sm:mb-5 group-hover:bg-emerald-800 group-hover:text-white transition">
+            04
+          </div>
+          <h3 class="font-display font-bold text-base sm:text-lg text-stone-900 mb-1.5 sm:mb-2">Aturan Pakar KBS</h3>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Knowledge-Based System mencocokkan matriks inferensi ke basis aturan untuk menyusun anjuran bahan aktif dan panduan klinis.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SECTION 2: TENTANG SISTEM PAKAR ================= -->
+  <section class="py-14 sm:py-20 bg-stone-50" id="tentang">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      
+      <div class="max-w-2xl mb-10 sm:mb-14">
+        <span class="text-[11px] sm:text-xs font-bold text-emerald-800 uppercase tracking-widest bg-emerald-100/70 px-3 py-1 rounded-full">Tentang Sistem Pakar</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-stone-900 mt-3 tracking-tight">
+          Dua modul inferensi aturan yang bekerja independen.
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-sm relative overflow-hidden">
+          <div class="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-800 font-bold mb-4 font-display">
+            M1
+          </div>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-stone-900 mb-2 sm:mb-3">Modul 1 — Klasifikasi Jenis Kulit</h3>
+          <p class="text-stone-600 text-xs sm:text-sm leading-relaxed mb-5 sm:mb-6">
+            Menganalisis karakteristik hidrasi dan sebum untuk menentukan formulasi pembersih wajah, pelembap bertekstur gel atau krim, serta tabir surya non-komedogenik.
+          </p>
+          <div class="flex flex-wrap gap-2 text-xs font-medium">
+            <span class="bg-stone-100 text-stone-700 px-3 py-1.5 rounded-xl border border-stone-200">Dry / Kering</span>
+            <span class="bg-stone-100 text-stone-700 px-3 py-1.5 rounded-xl border border-stone-200">Normal / Seimbang</span>
+            <span class="bg-stone-100 text-stone-700 px-3 py-1.5 rounded-xl border border-stone-200">Oily / Berminyak</span>
+          </div>
+        </div>
+
+        <div class="bg-white p-8 rounded-3xl border border-stone-200/80 shadow-sm relative overflow-hidden">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-800 font-bold mb-4 font-display">
+            M2
+          </div>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-stone-900 mb-2 sm:mb-3">Modul 2 — Tingkat Keparahan Jerawat</h3>
+          <p class="text-stone-600 text-xs sm:text-sm leading-relaxed mb-5 sm:mb-6">
+            Menentukan pendekatan edukasi, urgensi anjuran konsultasi dengan dokter spesialis dermatologi, serta takaran bahan eksfoliasi lembut sesuai gradasi inflamasi wajah.
+          </p>
+          <div class="flex flex-wrap gap-2 text-xs font-medium">
+            <span class="bg-emerald-50 text-emerald-800 px-3 py-1.5 rounded-xl border border-emerald-200">Ringan</span>
+            <span class="bg-amber-50 text-amber-800 px-3 py-1.5 rounded-xl border border-amber-200">Sedang</span>
+            <span class="bg-orange-50 text-orange-800 px-3 py-1.5 rounded-xl border border-orange-200">Parah</span>
+            <span class="bg-rose-50 text-rose-800 px-3 py-1.5 rounded-xl border border-rose-200">Sangat Parah</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= DISCLAIMER MEDIS ================= -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-10">
+    <div class="p-5 sm:p-6 rounded-3xl bg-amber-50/60 border border-amber-200/70 flex items-start gap-3 sm:gap-4">
+      <div class="p-2 bg-amber-100 rounded-xl text-amber-800 mt-0.5 flex-shrink-0">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <div>
+        <h4 class="font-display font-bold text-xs sm:text-sm text-amber-950">Catatan Penting &amp; Batasan Medis</h4>
+        <p class="text-[11px] sm:text-xs text-amber-900/80 leading-relaxed mt-1">
+          AcneCare bersifat edukatif dan tidak dimaksudkan untuk menggantikan diagnosis resmi dokter spesialis kulit (Sp.D.V.E). Rekomendasi yang disajikan bersumber dari komputasi model Deep Learning serta basis pengetahuan pakar (KBS).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER IDENTITAS KAMPUS & KONTAK ================= -->
+  <footer id="kontak" class="bg-slate-900 text-slate-400 py-12 sm:py-16 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 pb-10 sm:pb-12 border-b border-slate-800">
+        
+        <div class="lg:col-span-4 space-y-3 sm:space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-700 flex items-center justify-center text-white">
+              <i class="bi bi-cpu text-base sm:text-lg"></i>
+            </div>
+            <span class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-tight">AcneCare</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm">
+            Sistem analisis kondisi kulit wajah berbasis kecerdasan buatan (CNN) dan sistem pakar (Knowledge-Based System), dikembangkan sebagai proyek tugas akhir skripsi.
+          </p>
+        </div>
+
+        <div class="lg:col-span-2 space-y-3 sm:space-y-4">
+          <h4 class="font-display font-bold text-xs sm:text-sm text-white uppercase tracking-wider">Tautan Cepat</h4>
+          <ul class="space-y-2 sm:space-y-2.5 text-xs sm:text-sm">
+            <li><a href="{{ url_for('main.landing') }}" class="hover:text-emerald-400 transition">Beranda</a></li>
+            <li><a href="#fitur" class="hover:text-emerald-400 transition">Fitur</a></li>
+            <li><a href="{{ url_for('auth.login') }}" class="hover:text-emerald-400 transition">Masuk</a></li>
+            <li><a href="{{ url_for('auth.register') }}" class="hover:text-emerald-400 transition">Daftar</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 space-y-3 sm:space-y-4">
+          <h4 class="font-display font-bold text-xs sm:text-sm text-white uppercase tracking-wider">Perguruan Tinggi</h4>
+          <div class="text-xs sm:text-sm space-y-1">
+            <p class="text-slate-200 font-medium">Universitas Pendidikan Indonesia</p>
+            <p class="text-slate-400">Program Studi Teknik Komputer</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 space-y-3 sm:space-y-4">
+          <h4 class="font-display font-bold text-xs sm:text-sm text-white uppercase tracking-wider">Kontak</h4>
+          <ul class="space-y-2 sm:space-y-3 text-xs sm:text-sm">
+            <li>
+              <a href="mailto:nzlnabila16@upi.edu?subject=Tanya%20AcneCare" class="flex items-center gap-2.5 hover:text-emerald-400 transition group">
+                <i class="bi bi-envelope text-emerald-400 group-hover:scale-110 transition-transform"></i>
+                <span class="underline decoration-dotted underline-offset-4">nzlnabila16@upi.edu</span>
+              </a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="bi bi-geo-alt text-emerald-400"></i>
+              <span>Bandung, Jawa Barat, Indonesia</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] sm:text-xs text-slate-500 text-center sm:text-left">
+        <p>© 2026 AcneCare. Proyek Tugas Akhir Skripsi. Hak cipta dilindungi undang-undang.</p>
+        <div class="flex items-center gap-4">
+          <span>Hanya untuk keperluan akademis &amp; edukasi.</span>
+          <a href="#beranda" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition" title="Kembali ke atas">
+            <i class="bi bi-arrow-up"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  function previewHeroUpload(input) {
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('heroPreviewImg').src = e.target.result;
+        document.getElementById('heroPreviewName').textContent = input.files[0].name;
+        document.getElementById('heroUploadPlaceholder').classList.add('hidden');
+        document.getElementById('heroUploadPreview').classList.remove('hidden');
+
+        const btn = document.getElementById('btnSubmitScan');
+        btn.disabled = false;
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+        document.getElementById('btnSubmitText').textContent = 'Mulai Analisis AI Sekarang';
+      }
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const navLinks = document.querySelectorAll('#mainNav .nav-bubble-pill, #mobileNav .nav-bubble-pill');
+    const sections = [
+      document.getElementById('beranda'),
+      document.getElementById('fitur'),
+      document.getElementById('tentang'),
+      document.getElementById('kontak')
+    ];
+
+    const observerOptions = {
+      root: null,
+      rootMargin: '-20% 0px -65% 0px',
+      threshold: 0
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const currentId = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            if (link.getAttribute('href') === `#${currentId}`) {
+              link.classList.add('active');
+            } else {
+              link.classList.remove('active');
+            }
+          });
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(sec => {
+      if (sec) observer.observe(sec);
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', function() {
+        navLinks.forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  });
+</script>
+{% endblock %}

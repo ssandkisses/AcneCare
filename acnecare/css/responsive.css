@@ -1,0 +1,41 @@
+/* ==========================================================================
+   AI AcneCare — Responsive Overrides
+   ========================================================================== */
+
+/* ---- Large desktop refinement ---- */
+@media (min-width: 1400px){
+  .container{ max-width: 1240px; }
+}
+
+/* ---- Tablet ---- */
+@media (max-width: 991px){
+  .hero{ padding-top: 140px; text-align: center; }
+  .hero-sub{ margin-left: auto; margin-right: auto; }
+  .hero-visual{ margin-top: 50px; }
+  .timeline-flow{ flex-direction: column; }
+  .timeline-connector{ display: none; }
+  .auth-visual{ display: none; }
+  .footer{ text-align: center; }
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 767px){
+  .section-title{ font-size: 1.7rem; }
+  .stat-value{ font-size: 1.5rem; }
+  .card-body-lg{ padding: 1.4rem; }
+  .auth-card{ padding: 2rem 1.5rem; box-shadow: none; border: none; background: transparent; backdrop-filter: none; }
+  .app-content{ padding: 16px; padding-top: 84px; }
+  .welcome-banner{ padding: 1.8rem; }
+  .table-premium{ display: block; overflow-x: auto; white-space: nowrap; }
+  .topbar-search{ display: none; }
+}
+
+@media (max-width: 575px){
+  .hero-title{ font-size: 2rem; }
+  .btn-lg{ padding: .8rem 1.6rem; font-size: .92rem; }
+  .stat-card{ flex-direction: column; gap: 14px; }
+  .filter-bar{ flex-direction: column; align-items: stretch; }
+}
+
+/* ---- Print safety (no h-scroll) ---- */
+body{ max-width: 100vw; }

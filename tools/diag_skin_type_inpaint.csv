@@ -1,0 +1,7 @@
+kelompok,label,file,n_lesi,p_oily_penuh,p_oily_penuh+tutup,p_oily_wajah,p_oily_wajah+tutup
+jerawat,dry,jerawat.jpeg,7,0.0046,0.0040,0.0015,0.0020
+jerawat,oily,ayah.jpeg,0,0.0322,0.0322,0.0109,0.0109
+jerawat,oily,i.jpeg,9,0.4426,0.6212,0.9410,0.9901
+mulus,dry,kering.jpeg,3,0.5837,0.6694,0.9761,0.9822
+mulus,oily,berminyak.jpeg,0,1.0000,1.0000,1.0000,1.0000
+mulus,oily,berminyak1.jpeg,0,0.3748,0.3748,0.8510,0.8510

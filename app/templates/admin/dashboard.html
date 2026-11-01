@@ -1,0 +1,51 @@
+{% extends "app_base.html" %}
+{% block title %}Admin Dashboard — AcneCare{% endblock %}
+{% block app_content %}
+
+<div class="page-head">
+  <h1>Admin Dashboard</h1>
+  <p class="sub">Statistik agregat sistem. Riwayat analisis individual pengguna tidak ditampilkan untuk menjaga privasi.</p>
+</div>
+
+<div class="stat-grid" style="grid-template-columns:repeat(2,1fr);">
+  <div class="stat-card">
+    <div class="label">Total pengguna terdaftar</div>
+    <div class="value">{{ total_users }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Total analisis dilakukan</div>
+    <div class="value">{{ total_analyses }}</div>
+  </div>
+</div>
+
+<div class="result-grid">
+  <div class="card">
+    <div class="card-head"><h3>Distribusi Tingkat Keparahan</h3></div>
+    {% if severity_breakdown %}
+      {% for label, count in severity_breakdown %}
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);">
+        <span class="badge badge-sev-{{ label | lower | replace(' ', '-') }}"><span class="badge-dot"></span>{{ label }}</span>
+        <span style="font-weight:600;">{{ count }}</span>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p style="color:var(--ink-400);margin-bottom:0;">Belum ada data.</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>Distribusi Jenis Kulit</h3></div>
+    {% if skin_type_breakdown %}
+      {% for label, count in skin_type_breakdown %}
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);">
+        <span class="badge badge-skin-{{ label | lower }}"><span class="badge-dot"></span>{{ label }}</span>
+        <span style="font-weight:600;">{{ count }}</span>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p style="color:var(--ink-400);margin-bottom:0;">Belum ada data.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

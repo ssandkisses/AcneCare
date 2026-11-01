@@ -1,0 +1,501 @@
+{% extends "app_base.html" %}
+{% block title %}Dashboard — AcneCare{% endblock %}
+
+{% block app_content %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+  /* Base Container */
+  .dash-wrapper {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    color: #0f172a;
+  }
+
+  /* 1. HERO BANNER HIJAU */
+  .hero-welcome-card {
+    background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 60%, #1e4535 100%);
+    border-radius: 24px;
+    padding: 36px 42px;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(27, 67, 50, 0.18);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  }
+
+  .hero-welcome-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(27, 67, 50, 0.28);
+  }
+
+  .hero-welcome-card .chip-watermark {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 170px;
+    height: 170px;
+    opacity: 0.12;
+    pointer-events: none;
+    color: #ffffff;
+  }
+
+  .hero-title {
+    font-size: 1.95rem;
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    letter-spacing: -0.02em;
+    color: #ffffff !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    color: #e2ece6 !important;
+    margin: 0 0 24px 0;
+    max-width: 580px;
+    line-height: 1.55;
+  }
+
+  .btn-hero-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #52b788;
+    color: #0d2818 !important;
+    padding: 12px 24px;
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 14px rgba(82, 183, 136, 0.35);
+  }
+
+  .btn-hero-action:hover {
+    background: #74c69d;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(82, 183, 136, 0.45);
+    color: #081c10 !important;
+  }
+
+  /* 2. STATS 4-GRID DENGAN EFEK NAIK */
+  .stats-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+
+  @media (max-width: 1024px) {
+    .stats-grid-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .stats-grid-4 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .stat-card-box {
+    background: #ffffff;
+    border: 1px solid #e2ece6;
+    border-radius: 20px;
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    cursor: default;
+  }
+
+  .stat-card-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 26px rgba(45, 106, 79, 0.12);
+    border-color: #74c69d;
+  }
+
+  .stat-value {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #1b4332;
+    line-height: 1.1;
+  }
+
+  .stat-label {
+    font-size: 0.82rem;
+    color: #64748b;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .stat-sub {
+    font-size: 0.74rem;
+    margin-top: 5px;
+    font-weight: 600;
+    color: #2d6a4f;
+  }
+
+  .stat-icon-pill {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+  }
+
+  /* 3. DUAL COLUMN LAYOUT */
+  .dash-split-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 22px;
+  }
+
+  @media (max-width: 992px) {
+    .dash-split-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .dash-panel {
+    background: #ffffff;
+    border: 1px solid #e2ece6;
+    border-radius: 24px;
+    padding: 26px 28px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  }
+
+  .dash-panel:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(45, 106, 79, 0.09);
+  }
+
+  .panel-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .panel-header-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #1b4332;
+    margin: 0;
+  }
+
+  .activity-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 12px;
+    border-radius: 14px;
+    border-bottom: 1px solid #f8fafc;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .activity-item-row:hover {
+    background-color: #f4fbf6;
+    transform: translateX(4px);
+  }
+
+  .activity-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .activity-icon-sq {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #d8f3dc;
+    color: #1b4332;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+  }
+
+  .activity-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 2px;
+  }
+
+  .activity-meta {
+    font-size: 0.75rem;
+    color: #64748b;
+  }
+
+  /* Badges */
+  .pill-badge {
+    padding: 5px 12px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: capitalize;
+  }
+
+  .pill-mild { background: #d8f3dc; color: #1b4332; }
+  .pill-moderate { background: #fef3c7; color: #b45309; }
+  .pill-severe { background: #fee2e2; color: #b91c1c; }
+  .pill-normal { background: #d1fae5; color: #065f46; }
+  .pill-info { background: #e0f2fe; color: #0369a1; }
+  .pill-account { background: #f1f5f9; color: #475569; }
+
+  /* Ready for Next Scan Card */
+  .next-scan-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 36px 28px;
+    height: 100%;
+  }
+
+  .radar-circle-icon {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2d6a4f, #1b4332);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.95rem;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 24px rgba(45, 106, 79, 0.3);
+    transition: transform 0.3s ease;
+  }
+
+  .next-scan-panel:hover .radar-circle-icon {
+    transform: scale(1.08) rotate(8deg);
+  }
+
+  .next-scan-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #1b4332;
+    margin: 0 0 8px 0;
+  }
+
+  .next-scan-subtitle {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin: 0 0 24px 0;
+    max-width: 280px;
+    line-height: 1.5;
+  }
+
+  .btn-wide-analyze {
+    width: 100%;
+    background: #2d6a4f;
+    color: #ffffff !important;
+    padding: 13px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 16px rgba(45, 106, 79, 0.25);
+    transition: all 0.25s ease;
+  }
+
+  .btn-wide-analyze:hover {
+    background: #1b4332;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(45, 106, 79, 0.35);
+  }
+</style>
+
+<div class="dash-wrapper">
+  
+  <!-- 1. HERO BANNER -->
+  <div class="hero-welcome-card">
+    <h1 class="hero-title">
+      Hello, {{ current_user.full_name }}! 👋
+    </h1>
+    <p class="hero-desc">
+      Kondisi kulitmu menunjukkan perkembangan berkala. Siap untuk melakukan pemindaian AI hari ini?
+    </p>
+
+    <a href="{{ url_for('analysis.upload') }}" class="btn-hero-action">
+      <i class="bi bi-camera-fill"></i>
+      <span>Analyze Now</span>
+    </a>
+  </div>
+
+  <!-- 2. FOUR SUMMARY METRIC CARDS -->
+  <div class="stats-grid-4">
+    <!-- Card 1: Total Analysis -->
+    <div class="stat-card-box">
+      <div>
+        <div class="stat-value">{{ total_scans or 0 }}</div>
+        <div class="stat-label">Total Analysis</div>
+        <div class="stat-sub">Catatan aktif</div>
+      </div>
+      <div class="stat-icon-pill" style="background: #d8f3dc; color: #1b4332;">
+        <i class="bi bi-graph-up"></i>
+      </div>
+    </div>
+
+    <!-- Card 2: Latest Result -->
+    <div class="stat-card-box">
+      <div>
+        <div class="stat-value" style="font-size: 1.5rem;">
+          {% if recent_analyses and recent_analyses|length > 0 %}
+            {{ recent_analyses[0].severity_label }}
+          {% else %}
+            Clear
+          {% endif %}
+        </div>
+        <div class="stat-label">Latest Result</div>
+        <div class="stat-sub">Terkini</div>
+      </div>
+      <div class="stat-icon-pill" style="background: #fef3c7; color: #b45309;">
+        <i class="bi bi-emoji-smile"></i>
+      </div>
+    </div>
+
+    <!-- Card 3: Confidence / Accuracy Realtime -->
+    <div class="stat-card-box">
+      <div>
+        <div class="stat-value">
+          {% if avg_confidence and avg_confidence > 0 %}
+            {{ avg_confidence }}%
+          {% else %}
+            0.0%
+          {% endif %}
+        </div>
+        <div class="stat-label">Average Confidence</div>
+        <div class="stat-sub">
+          {% if avg_confidence >= 80 %}
+            Akurasi tinggi
+          {% elif avg_confidence >= 60 %}
+            Akurasi cukup
+          {% else %}
+            Belum ada data
+          {% endif %}
+        </div>
+      </div>
+      <div class="stat-icon-pill" style="background: #e0f2fe; color: #0369a1;">
+        <i class="bi bi-shield-check"></i>
+      </div>
+    </div>
+
+    <!-- Card 4: Recommendations -->
+    <div class="stat-card-box">
+      <div>
+        <div class="stat-value">{{ total_scans or 0 }}</div>
+        <div class="stat-label">Recommendations Viewed</div>
+        <div class="stat-sub">Aturan pakar KBS</div>
+      </div>
+      <div class="stat-icon-pill" style="background: #f3e8ff; color: #7e22ce;">
+        <i class="bi bi-bookmark-check"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. SPLIT PANEL (RECENT ACTIVITY & NEXT SCAN PROMPT) -->
+  <div class="dash-split-grid">
+    
+    <!-- Left: Recent Activity Feed -->
+    <div class="dash-panel">
+      <div class="panel-header-row">
+        <h3 class="panel-header-title">Recent Activity</h3>
+        <a href="{{ url_for('analysis.history') }}" style="color: #2d6a4f; font-size: 0.85rem; font-weight: 700; text-decoration: none;">
+          View all <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="activity-feed-list">
+        {% if recent_analyses and recent_analyses|length > 0 %}
+          {% for item in recent_analyses %}
+          <div class="activity-item-row">
+            <div class="activity-left">
+              <div class="activity-icon-sq">
+                <i class="bi bi-camera"></i>
+              </div>
+              <div>
+                <div class="activity-title">
+                  Analysis completed — {{ item.severity_label }} acne severity
+                </div>
+                <div class="activity-meta">
+                  {{ item.created_at.strftime('%d %B %Y, %H:%M') }} WIB
+                </div>
+              </div>
+            </div>
+            <div>
+              <span class="pill-badge {% if 'ringan' in item.severity_label|lower or 'mild' in item.severity_label|lower %}pill-mild{% elif 'sedang' in item.severity_label|lower or 'moderate' in item.severity_label|lower %}pill-moderate{% else %}pill-severe{% endif %}">
+                {{ item.severity_label }}
+              </span>
+            </div>
+          </div>
+          {% endfor %}
+        {% else %}
+          <div class="activity-item-row">
+            <div class="activity-left">
+              <div class="activity-icon-sq">
+                <i class="bi bi-info-circle"></i>
+              </div>
+              <div>
+                <div class="activity-title">Selamat datang di AcneCare AI</div>
+                <div class="activity-meta">Sistem siap memindai</div>
+              </div>
+            </div>
+            <span class="pill-badge pill-info">Info</span>
+          </div>
+          <div class="activity-item-row">
+            <div class="activity-left">
+              <div class="activity-icon-sq">
+                <i class="bi bi-person-check"></i>
+              </div>
+              <div>
+                <div class="activity-title">Profil aktif — Akun terverifikasi</div>
+                <div class="activity-meta">Siap digunakan</div>
+              </div>
+            </div>
+            <span class="pill-badge pill-account">Akun</span>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Right: Next Scan Card -->
+    <div class="dash-panel next-scan-panel">
+      <div class="radar-circle-icon">
+        <i class="bi bi-stars"></i>
+      </div>
+      <h3 class="next-scan-title">Ready for your next scan?</h3>
+      <p class="next-scan-subtitle">
+        Dapatkan wawasan kecerdasan buatan seketika untuk tingkat keparahan jerawat dan tipe sebum kulitmu.
+      </p>
+      <a href="{{ url_for('analysis.upload') }}" class="btn-wide-analyze">
+        <i class="bi bi-camera"></i>
+        <span>Analyze Now</span>
+      </a>
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}
