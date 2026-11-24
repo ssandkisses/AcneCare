@@ -8,9 +8,12 @@ Orchestrates the full inference flow (Activity Diagram, Gambar 3.16):
          -> KBS -> combined result
          -> (terakhir) gambar kotak lesi ke file untuk ditampilkan
 """
+
 from __future__ import annotations
 import logging
 import os
+import time
+from app.ml.face_filter import FaceOvalFilter
 from dataclasses import dataclass, field
 
 from app.ml.face_detection import FaceDetector
@@ -29,18 +32,29 @@ if not any(getattr(h, "_acnecare", False) for h in logger.handlers):
     _handler = logging.StreamHandler()  # stderr -> terminal VS Code
     _handler._acnecare = True
     _handler.setFormatter(
-        logging.Formatter("%(asctime)s %(levelname)s [%(name)s] %(message)s", "%H:%M:%S")
+        logging.Formatter(
+            "%(asctime)s %(levelname)s [%(name)s] %(message)s", "%H:%M:%S"
+        )
     )
     logger.addHandler(_handler)
 logger.propagate = False  # cegah log ganda atau ditelan handler lain
 
 # Path absolut relatif ke file ini -> tidak tergantung folder tempat flask dijalankan
+# Model baru: YOLOv8s, label Acne04-v2 (B_s42). Model lama (yolov8n, 640 px) tetap ada di weights/yolo/best.pt
+# sebagai cadangan; untuk kembali, ganti nama file di bawah dan set YOLO_CONF=0.125, YOLO_IMGSZ=640.
 YOLO_WEIGHTS_PATH = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "weights", "yolo", "best.pt"
+    os.path.dirname(os.path.abspath(__file__)), "weights", "yolo", "best_v2_s.pt"
 )
-YOLO_CONF = 0.125
+YOLO_CONF = 0.20  # dipilih dari val 117 (MAE terendah, bias ~0)
 YOLO_IOU = 0.50
-ENABLE_YOLO_OVERRIDE = False   # keputusan final: severity = ensemble CNN murni; YOLO hanya info jumlah lesi
+YOLO_IMGSZ = 1280  # sama dengan imgsz training
+ENABLE_YOLO_OVERRIDE = (
+    False  # keputusan final: severity = ensemble CNN murni; YOLO hanya info jumlah lesi
+)
+ENABLE_FACE_FILTER = True  # buang kotak lesi yang jelas di luar wajah (tembok/kain/latar); lihat face_filter.py
+FACE_FILTER_TOL = 0.16  # toleransi (fraksi lebar wajah) dipilih dari sapuan di val: ~0.5% lesi label terbuang
+# JANGAN diaktifkan dengan model v2: ambang apply_safety_net (lesi > 20) dibuat untuk skala hitungan model lama.
+
 
 @dataclass
 class PipelineResult:
@@ -73,12 +87,14 @@ class AcneCarePipeline:
         # Aktifkan dengan env var ACNECARE_SKIP_FACE_GATE=1. Jangan dipakai di produksi.
         self.skip_face_gate = os.environ.get("ACNECARE_SKIP_FACE_GATE") == "1"
         if self.skip_face_gate:
-            logger.warning("ACNECARE_SKIP_FACE_GATE=1 -> validasi wajah DIMATIKAN (mode uji).")
+            logger.warning(
+                "ACNECARE_SKIP_FACE_GATE=1 -> validasi wajah DIMATIKAN (mode uji)."
+            )
 
         self.lesion_counter = None
         if os.path.exists(YOLO_WEIGHTS_PATH):
             self.lesion_counter = LesionCounter(
-                YOLO_WEIGHTS_PATH, conf=YOLO_CONF, iou=YOLO_IOU
+                YOLO_WEIGHTS_PATH, conf=YOLO_CONF, iou=YOLO_IOU, imgsz=YOLO_IMGSZ
             )
         else:
             logger.warning(
@@ -86,15 +102,33 @@ class AcneCarePipeline:
                 YOLO_WEIGHTS_PATH,
             )
 
+        self.face_filter = None
+        if ENABLE_FACE_FILTER and self.lesion_counter is not None:
+            try:
+                self.face_filter = FaceOvalFilter(tol=FACE_FILTER_TOL)
+            except Exception:
+                logger.exception("Face Mesh gagal dimuat -> filter wajah nonaktif.")
+
     def run(self, image_path: str) -> PipelineResult:
+        t0 = time.perf_counter()
         face_confidence = 0.0
         if not self.skip_face_gate:
             face_result = self.face_detector.detect(image_path)
+            
+            # Jika terdeteksi lebih dari 1 wajah
+            if getattr(face_result, "too_many_faces", False):
+                return PipelineResult(
+                    success=False,
+                    error="Terdeteksi lebih dari 1 wajah dalam foto. Harap unggah foto yang hanya menampilkan satu wajah.",
+                )
+
+            # Jika sama sekali tidak ada wajah
             if not face_result.face_found:
                 return PipelineResult(
                     success=False,
                     error="Wajah tidak terdeteksi pada gambar. Silakan unggah ulang dengan foto wajah yang jelas.",
                 )
+            
             face_confidence = face_result.confidence
 
         # 1. Hitung lesi (YOLO) -- gambar belum diubah apa pun
@@ -105,6 +139,15 @@ class AcneCarePipeline:
                 boxes = self.lesion_counter.detect(image_path)
                 lesion_count = len(boxes)
                 logger.info("[YOLO] Total lesi terdeteksi: %d", lesion_count)
+                if boxes and self.face_filter is not None:
+                    boxes, removed, status = self.face_filter.apply(image_path, boxes)
+                    lesion_count = len(boxes)
+                    logger.info(
+                        "[FACE-FILTER] status=%s | dibuang=%d | tersisa=%d",
+                        status,
+                        len(removed),
+                        lesion_count,
+                    )
             except Exception:
                 logger.exception("YOLO gagal, lanjut dengan CNN murni.")
                 boxes, lesion_count = [], 0
@@ -114,7 +157,8 @@ class AcneCarePipeline:
         cnn_severity = self.severity_model.predict_from_path(image_path)
         logger.info(
             "[CNN] %s (%.1f%%) | probs=%s",
-            cnn_severity["label"], cnn_severity["confidence"] * 100,
+            cnn_severity["label"],
+            cnn_severity["confidence"] * 100,
             {k: round(v, 3) for k, v in cnn_severity["probabilities"].items()},
         )
         skin_type_pred = self.skin_type_model.predict(image_array)
@@ -135,7 +179,9 @@ class AcneCarePipeline:
         if severity_pred["corrected_by_yolo"]:
             logger.info(
                 "[HYBRID] CNN=%s dikoreksi YOLO -> %s (lesi=%d)",
-                severity_pred["cnn_label"], severity_pred["label"], lesion_count,
+                severity_pred["cnn_label"],
+                severity_pred["label"],
+                lesion_count,
             )
 
         recommendation = get_recommendation(
@@ -149,6 +195,9 @@ class AcneCarePipeline:
                 LesionCounter.draw_boxes(image_path, boxes)
             except Exception:
                 logger.exception("Gagal menggambar kotak lesi (diabaikan).")
+
+        elapsed = time.perf_counter() - t0
+        logger.info("[PERF] Pipeline selesai dalam %.2f detik", elapsed)
 
         return PipelineResult(
             success=True,

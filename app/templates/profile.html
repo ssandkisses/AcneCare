@@ -78,7 +78,6 @@
     overflow: hidden;
   }
 
-  /* Efek Naik Halus & Interaktif untuk Bagian Edit & Ganti Kata Sandi */
   .interactive-card {
     transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.28s ease;
     will-change: transform, box-shadow;
@@ -103,13 +102,15 @@
     width: 96px;
     height: 96px;
     margin: -48px auto 14px;
-  }
-
-  .profile-avatar-wrap img {
-    width: 100%;
-    height: 100%;
     border-radius: 50%;
-    object-fit: cover;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8f5e9;
+    color: #2d6a4f;
+    font-weight: 700;
+    font-size: 2rem;
     border: 4px solid #ffffff;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
   }
@@ -136,32 +137,6 @@
   .avatar-upload-btn:hover {
     transform: scale(1.12);
     background: #1b4332;
-  }
-
-  /* 3 Metrik Analisis Terakhir */
-  .profile-meta-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    padding: 16px 12px;
-    background: #f8faf9;
-    border-top: 1px solid #eaf0ec;
-    text-align: center;
-  }
-
-  .stat-val {
-    font-family: 'Outfit', sans-serif;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #102a1e;
-    line-height: 1.25;
-  }
-
-  .stat-lbl {
-    font-size: 0.68rem;
-    color: #64748b;
-    font-weight: 600;
-    margin-top: 3px;
-    letter-spacing: 0.01em;
   }
 
   /* Form Elements */
@@ -245,6 +220,74 @@
     box-shadow: 0 6px 18px rgba(45, 106, 79, 0.32);
     color: #ffffff;
   }
+
+  /* --- MODAL / POP-UP CROPPER STYLING --- */
+  .crop-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.7);
+    z-index: 9999;
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .crop-modal-box {
+    background: #ffffff;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    overflow: hidden;
+  }
+  .crop-modal-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid #edf2ef;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .crop-modal-body {
+    padding: 20px 24px;
+    min-height: 280px;
+    text-align: center;
+    background: #f8faf9;
+  }
+  .crop-modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #edf2ef;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    background: #ffffff;
+  }
+  .source-options {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    padding: 20px 0;
+  }
+  .source-btn {
+    flex: 1;
+    padding: 20px;
+    border: 2px dashed #b7d5c5;
+    border-radius: 16px;
+    background: #f4f9f6;
+    color: #2d6a4f;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+  }
+  .source-btn:hover {
+    background: #e8f5ec;
+    border-color: #2d6a4f;
+    transform: translateY(-2px);
+  }
 </style>
 
 <div class="profile-container">
@@ -272,18 +315,17 @@
 
   <div class="profile-grid">
     
-    <!-- Sisi Kiri: Ringkasan Pengguna & Metrik Statistik -->
+    <!-- Sisi Kiri: Ringkasan Pengguna (Tanpa Data Dummy Statistik) -->
     <div class="acne-card">
       <div class="profile-summary-header"></div>
       
-      <div style="padding: 0 24px 20px; text-align: center;">
-        <div class="profile-avatar-wrap">
-          <img id="main-avatar-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop" alt="Foto Profil">
+      <div style="padding: 0 24px 28px; text-align: center;">
+        <div class="profile-avatar-wrap" id="main-avatar-container">
+          <span id="main-avatar-initial">{{ (current_user.full_name or 'U')[:1] | upper }}</span>
           
-          <label for="avatar-file-input" class="avatar-upload-btn" title="Ganti Foto Profil">
+          <button type="button" class="avatar-upload-btn" onclick="openAvatarModal()" title="Ganti Foto Profil">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          </label>
-          <input type="file" id="avatar-file-input" accept="image/*" style="display: none;">
+          </button>
         </div>
 
         <h3 class="font-display" style="font-size: 1.15rem; font-weight: 800; color: #102a1e; margin-bottom: 2px;">
@@ -294,31 +336,15 @@
         </p>
 
         <span id="member-badge" style="display: inline-block; font-size: 0.7rem; font-weight: 600; color: #1b4332; background: #e8f5ec; padding: 4px 12px; border-radius: 999px;">
-          Member sejak 2026
+          Member sejak...
         </span>
-      </div>
-
-      <!-- 3 Metrik Analisis Terakhir -->
-      <div class="profile-meta-stats">
-        <div>
-          <div class="stat-val">27</div>
-          <div class="stat-lbl">Total Analisis</div>
-        </div>
-        <div>
-          <div class="stat-val" style="color: #2d6a4f;">Sedang</div>
-          <div class="stat-lbl">Kondisi Terakhir</div>
-        </div>
-        <div>
-          <div class="stat-val">93%</div>
-          <div class="stat-lbl">Akurasi Rata-rata</div>
-        </div>
       </div>
     </div>
 
     <!-- Sisi Kanan: Form Edit Profil & Ganti Password -->
     <div style="display: flex; flex-direction: column; gap: 24px;">
       
-      <!-- Box 1: Edit Informasi Profil (Dengan Efek Naik) -->
+      <!-- Box 1: Edit Informasi Profil -->
       <div class="acne-card interactive-card" style="padding: 28px;">
         <div class="section-title">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
@@ -357,7 +383,7 @@
         </form>
       </div>
 
-      <!-- Box 2: Ganti Kata Sandi (Dengan Efek Naik) -->
+      <!-- Box 2: Ganti Kata Sandi -->
       <div class="acne-card interactive-card" style="padding: 28px;">
         <div class="section-title">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -398,68 +424,225 @@
 
   </div>
 </div>
+
+<!-- ================= KOTAK POP-UP (MODAL) CROP & KAMERA LANGSUNG ================= -->
+<div class="crop-modal-overlay" id="avatarModal">
+  <div class="crop-modal-box">
+    <div class="crop-modal-header">
+      <h3 class="font-display" style="font-size: 1rem; font-weight: 700; color: #102a1e; margin:0;">Atur Foto Profil</h3>
+      <button type="button" onclick="closeAvatarModal()" style="background:none; border:none; font-size:1.2rem; cursor:pointer; color:#64748b;">&times;</button>
+    </div>
+    
+    <div class="crop-modal-body" style="position: relative;">
+      
+      <!-- Tampilan 1: Pilih Sumber (File / Kamera Langsung) -->
+      <div id="sourceSelectionView">
+        <p style="font-size: 0.85rem; color: #64748b; margin-top: 5px;">Pilih sumber gambar untuk foto profil Anda:</p>
+        <div class="source-options">
+          <label class="source-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Pilih dari File</span>
+            <input type="file" id="fileSourceInput" accept="image/*" style="display: none;" onchange="handleFileSelected(event)">
+          </label>
+          
+          <button type="button" class="source-btn" onclick="startCameraStream()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span>Ambil Foto</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tampilan 1.5: Live Stream Kamera & Tombol Shutter -->
+      <div id="cameraLiveView" style="display: none; text-align: center;">
+        <video id="cameraVideo" autoplay playsinline style="width: 100%; max-height: 240px; border-radius: 12px; background: #000; object-fit: cover;"></video>
+        <button type="button" class="btn-acne-emerald" onclick="takeSnapshot()" style="margin-top: 12px; border-radius: 99px; padding: 8px 24px;">
+          <i class="bi bi-camera-fill"></i> Jepret Foto
+        </button>
+      </div>
+
+      <!-- Tampilan 2: Area Cropper Persegi -->
+      <div id="cropperContainerView" style="display: none; width: 100%; height: 280px;">
+        <img id="imageToCrop" style="max-width: 100%; display: block;" />
+      </div>
+    </div>
+
+    <div class="crop-modal-footer" id="modalFooterActions" style="display: none;">
+      <button type="button" onclick="resetToSourceSelection()" style="padding: 8px 16px; border-radius: 10px; border: 1px solid #dbe5df; background: #fff; cursor: pointer; font-weight: 600; color: #64748b;">Kembali</button>
+      <button type="button" class="btn-acne-emerald" onclick="confirmCropAndSave()">Setujui & Simpan</button>
+    </div>
+  </div>
+</div>
 {% endblock %}
 
 {% block scripts %}
 <script>
-  // 1. Tanggal Bergabung Realtime Hari Ini (Format Indonesia)
-  const today = new Date();
-  const formattedToday = new Intl.DateTimeFormat('id-ID', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  }).format(today);
-
+  // Tanggal Bergabung Otomatis dari Database Akun
+  const userCreatedAt = "{{ current_user.created_at.strftime('%Y-%m-%d') if current_user and current_user.created_at else '' }}";
   const joinedInput = document.getElementById('joined_date');
   if (joinedInput) {
-    joinedInput.value = formattedToday;
+    if (userCreatedAt) {
+      const dateObj = new Date(userCreatedAt);
+      joinedInput.value = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(dateObj);
+    } else {
+      joinedInput.value = "1 November 2026";
+    }
   }
 
   const memberBadge = document.getElementById('member-badge');
   if (memberBadge) {
-    const monthYear = new Intl.DateTimeFormat('id-ID', {
-      month: 'short',
-      year: 'numeric'
-    }).format(today);
-    memberBadge.textContent = `Member sejak ${monthYear}`;
+    if (userCreatedAt) {
+      const dateObj = new Date(userCreatedAt);
+      const monthYear = new Intl.DateTimeFormat('id-ID', { month: 'short', year: 'numeric' }).format(dateObj);
+      memberBadge.textContent = `Member sejak ${monthYear}`;
+    } else {
+      memberBadge.textContent = `Member sejak Nov 2026`;
+    }
   }
 
-  // 2. Sinkronisasi Avatar Foto Profil & Topbar
-  const avatarInput = document.getElementById('avatar-file-input');
-  const mainAvatarImg = document.getElementById('main-avatar-img');
+  // Sinkronisasi Avatar Unik Per Akun
+  const userId = "{{ current_user.id if current_user else 'guest' }}";
+  const avatarStorageKey = `acnecare_user_avatar_${userId}`;
+  const avatarContainer = document.getElementById('main-avatar-container');
 
-  const savedAvatar = localStorage.getItem('acnecare_user_avatar');
-  if (savedAvatar) {
-    if (mainAvatarImg) mainAvatarImg.src = savedAvatar;
-    updateTopbarAvatar(savedAvatar);
+  function renderAvatar(imgUrl) {
+    if (!avatarContainer) return;
+    if (imgUrl) {
+      avatarContainer.innerHTML = `
+        <img src="${imgUrl}" style="width:100%; height:100%; border-radius:50%; object-fit:cover; display:block;">
+        <button type="button" class="avatar-upload-btn" onclick="openAvatarModal()" title="Ganti Foto Profil">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </button>
+      `;
+    }
   }
 
-  avatarInput.addEventListener('change', function(e) {
+  const savedAvatar = localStorage.getItem(avatarStorageKey);
+  if (savedAvatar) { renderAvatar(savedAvatar); }
+
+  // Logika Modal, Kamera Langsung, & Cropper.js
+  const modal = document.getElementById('avatarModal');
+  const sourceView = document.getElementById('sourceSelectionView');
+  const cameraView = document.getElementById('cameraLiveView');
+  const cropperView = document.getElementById('cropperContainerView');
+  const modalFooter = document.getElementById('modalFooterActions');
+  const videoEl = document.getElementById('cameraVideo');
+  let mediaStream = null;
+  let cropper = null;
+
+  function openAvatarModal() {
+    modal.style.display = 'flex';
+    resetToSourceSelection();
+  }
+
+  function closeAvatarModal() {
+    modal.style.display = 'none';
+    stopCameraStream();
+    if (cropper) { cropper.destroy(); cropper = null; }
+  }
+
+  function resetToSourceSelection() {
+    stopCameraStream();
+    sourceView.style.display = 'block';
+    cameraView.style.display = 'none';
+    cropperView.style.display = 'none';
+    modalFooter.style.display = 'none';
+    if (cropper) { cropper.destroy(); cropper = null; }
+  }
+
+  async function startCameraStream() {
+    sourceView.style.display = 'none';
+    cameraView.style.display = 'block';
+    try {
+      mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+      videoEl.srcObject = mediaStream;
+    } catch (err) {
+      alert('Tidak dapat mengakses kamera. Pastikan izin kamera telah diberikan.');
+      resetToSourceSelection();
+    }
+  }
+
+  function stopCameraStream() {
+    if (mediaStream) {
+      mediaStream.getTracks().forEach(track => track.stop());
+      mediaStream = null;
+    }
+  }
+
+  function takeSnapshot() {
+    const canvas = document.createElement('canvas');
+    canvas.width = videoEl.videoWidth || 640;
+    canvas.height = videoEl.videoHeight || 480;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+    
+    stopCameraStream();
+    
+    cameraView.style.display = 'none';
+    cropperView.style.display = 'block';
+    modalFooter.style.display = 'flex';
+
+    const imageEl = document.getElementById('imageToCrop');
+    imageEl.src = canvas.toDataURL('image/jpeg');
+
+    if (cropper) { cropper.destroy(); }
+    cropper = new Cropper(imageEl, {
+      aspectRatio: 1,
+      viewMode: 1,
+      autoCropArea: 0.9,
+      responsive: true,
+    });
+  }
+
+  function handleFileSelected(e) {
     const file = e.target.files[0];
     if (file) {
       if (!file.type.startsWith('image/')) {
-        alert('Harap pilih file gambar (JPG, PNG, atau JPEG).');
+        alert('Harap pilih file gambar yang valid.');
         return;
       }
       const reader = new FileReader();
       reader.onload = function(evt) {
-        const base64Img = evt.target.result;
-        if (mainAvatarImg) mainAvatarImg.src = base64Img;
-        localStorage.setItem('acnecare_user_avatar', base64Img);
-        updateTopbarAvatar(base64Img);
+        sourceView.style.display = 'none';
+        cropperView.style.display = 'block';
+        modalFooter.style.display = 'flex';
+
+        const imageEl = document.getElementById('imageToCrop');
+        imageEl.src = evt.target.result;
+
+        if (cropper) { cropper.destroy(); }
+        cropper = new Cropper(imageEl, {
+          aspectRatio: 1,
+          viewMode: 1,
+          autoCropArea: 0.9,
+          responsive: true,
+        });
       };
       reader.readAsDataURL(file);
     }
-  });
+  }
 
-  function updateTopbarAvatar(imgUrl) {
-    const topbarAvatar = document.querySelector('.topbar-avatar');
+  function confirmCropAndSave() {
+    if (!cropper) return;
+    
+    const canvas = cropper.getCroppedCanvas({
+      width: 300,
+      height: 300,
+    });
+
+    const croppedBase64 = canvas.toDataURL('image/jpeg', 0.85);
+
+    localStorage.setItem(avatarStorageKey, croppedBase64);
+    renderAvatar(croppedBase64);
+    
+    const topbarAvatar = document.getElementById('global-topbar-avatar');
     if (topbarAvatar) {
-      topbarAvatar.innerHTML = `<img src="${imgUrl}" style="width:100%; height:100%; border-radius:50%; object-fit:cover; display:block;">`;
+      topbarAvatar.innerHTML = `<img src="${croppedBase64}" style="width:100%; height:100%; border-radius:50%; object-fit:cover; display:block;">`;
       topbarAvatar.style.background = 'transparent';
       topbarAvatar.style.border = '2px solid #2d6a4f';
       topbarAvatar.style.padding = '0';
     }
+
+    closeAvatarModal();
   }
 </script>
 {% endblock %}

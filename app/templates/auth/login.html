@@ -3,7 +3,19 @@
 {% block content %}
 <div class="auth-shell">
   <div class="auth-side">
-    <div class="brand"><span class="brand-mark"></span> AcneCare</div>
+    <a href="{{ url_for('main.landing') }}" class="brand" style="display: flex; align-items: center; gap: 10px; text-decoration: none !important;">
+      <div style="width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(to bottom right, #047857, #064e3b); display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3); overflow: hidden; flex-shrink: 0; border: 1px solid rgba(52,211,153,0.3);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="11.5" fill="#14362b" stroke="#52b788" stroke-width="0.5"/>
+          <path d="M7 19.5C7 17.5 7.5 15.5 8.5 14C9.5 12.5 11 12 12 10.5C13 9 13.5 7 14 5.5C14.5 4 15 3 15.5 3C16 3 16.5 4 16.5 5.5C16.5 7 17 8.5 18 9.5C19 10.5 19.5 11.5 19.5 13C19.5 15 18.5 16.5 17.5 18C16.5 19.5 15.5 20.5 13.5 20.5C11.5 20.5 9 20.5 7 19.5Z" fill="#ffffff"/>
+          <circle cx="12.5" cy="11.5" r="0.9" fill="#14362b"/>
+          <circle cx="14.5" cy="13.5" r="0.9" fill="#14362b"/>
+          <circle cx="11.5" cy="14.5" r="0.9" fill="#14362b"/>
+          <circle cx="13.5" cy="16.5" r="0.9" fill="#14362b"/>
+        </svg>
+      </div>
+      <span style="font-weight: 800; font-size: 1.25rem; color: #ffffff; letter-spacing: -0.025em; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)); text-decoration: none !important;">AcneCare</span>
+    </a>
     <div>
       <p class="quote">"Rutinitas yang tepat dimulai dari memahami kondisi kulit yang sebenarnya."</p>
       <p class="quote-attr">Klasifikasi berbasis CNN &amp; rekomendasi berbasis KBS</p>
@@ -21,7 +33,21 @@
         </div>
         <div class="field">
           <label for="password">Password</label>
-          <input type="password" id="password" name="password" required>
+          <div style="position: relative; display: flex; align-items: center;">
+            <input type="password" id="password" name="password" required style="width: 100%; padding-right: 42px; box-sizing: border-box;">
+            <button type="button" onclick="togglePasswordVisibility()" style="position: absolute; right: 12px; background: none; border: none; cursor: pointer; color: #64748b; display: flex; align-items: center; justify-content: center; padding: 0;" title="Sembunyikan/Tampilkan Password">
+              <!-- Ikon Mata Terbuka (Muncul saat password sedang keliatan) -->
+              <svg id="eyeOpenIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <!-- Ikon Mata Dicoret/Tertutup (Default: pas password disembunyikan) -->
+              <svg id="eyeClosedIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button> 
+          </div>
         </div>
         <div class="field" style="display:flex;align-items:center;gap:8px;">
           <input type="checkbox" id="remember" name="remember" style="width:auto;">
@@ -56,4 +82,22 @@
     </div>
   </div>
 </div>
+
+<script>
+  function togglePasswordVisibility() {
+    const passwordInput = document.getElementById('password');
+    const eyeOpen = document.getElementById('eyeOpenIcon');
+    const eyeClosed = document.getElementById('eyeClosedIcon');
+    
+    if (passwordInput.type === 'password') {
+      passwordInput.type = 'text';
+      eyeOpen.style.display = 'block';   
+      eyeClosed.style.display = 'none';  
+    } else {
+      passwordInput.type = 'password';
+      eyeOpen.style.display = 'none';    
+      eyeClosed.style.display = 'block'; 
+    }
+  }
+</script>
 {% endblock %}

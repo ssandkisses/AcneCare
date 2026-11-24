@@ -1,0 +1,130 @@
+{% extends "app_base.html" %}
+{% block title %}Analitik Sistem — Admin AcneCare{% endblock %}
+
+{% block app_content %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  .admin-wrapper { max-width: 1400px; margin: 0 auto; padding-bottom: 50px; font-family: 'Plus Jakarta Sans', sans-serif; color: #1e293b; }
+  .font-display { font-family: 'Outfit', sans-serif; }
+  
+  .admin-card-panel { background: #ffffff; border: 1px solid #e2ece6; border-radius: 20px; box-shadow: 0 4px 20px rgba(45, 106, 79, 0.04); margin-bottom: 28px; overflow: hidden; }
+  .admin-card-header { padding: 20px 24px; background: #fcfcfb; border-bottom: 1px solid #e2ece6; display: flex; align-items: center; justify-content: space-between; }
+  .admin-card-title { font-family: 'Outfit', sans-serif; font-size: 1.05rem; font-weight: 700; color: #102a1e; margin: 0; display: flex; align-items: center; gap: 8px; }
+  
+  .admin-table-container { width: 100%; overflow-x: auto; }
+  .admin-data-table { width: 100%; border-collapse: collapse; white-space: nowrap; text-align: left; }
+  .admin-data-table th { background: #f8faf9; font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase; padding: 12px 20px; border-bottom: 2px solid #e2ece6; letter-spacing: 0.04em; }
+  .admin-data-table td { padding: 14px 20px; font-size: 0.88rem; color: #1e293b; border-bottom: 1px solid #f1f5f3; font-weight: 500; }
+  .admin-data-table tr:hover { background-color: #f8faf9; }
+
+  /* Badge Warna Kategori */
+  .badge-severity {
+    padding: 5px 12px; border-radius: 99px; font-weight: 700; font-size: 0.78rem; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .badge-ringan { background: #dcfce7; color: #166534; }
+  .badge-sedang { background: #fef9c3; color: #854d0e; }
+  .badge-parah { background: #ffedd5; color: #9a3412; }
+  .badge-sangat-parah { background: #fee2e2; color: #991b1b; }
+  .badge-skin { background: #e0f2fe; color: #0369a1; }
+</style>
+
+<div class="admin-wrapper">
+  
+  <!-- Header Halaman -->
+  <div style="margin-bottom: 24px; border-bottom: 1px solid #e2ece6; padding-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px;">
+    <div>
+      <div style="font-size: 0.75rem; font-weight: 700; color: #2d6a4f; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Laporan Rekapitulasi</div>
+      <h1 class="font-display" style="font-size: 1.75rem; font-weight: 800; color: #102a1e; margin: 0;">Analitik & Diagnostik Sistem</h1>
+    </div>
+    <div style="background: #e8f5ec; color: #1b4332; padding: 6px 14px; border-radius: 99px; font-size: 0.82rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+      <i class="bi bi-pie-chart-fill" style="color: #2d6a4f;"></i> Data Agregat Wajah Aktif
+    </div>
+  </div>
+
+  <div class="admin-card-panel">
+    <div class="admin-card-header">
+      <h3 class="admin-card-title"><i class="bi bi-bar-chart-line-fill" style="color: #2d6a4f;"></i> Rekapitulasi Kasus Berdasarkan Kategori Diagnostik AI</h3>
+    </div>
+
+    <div style="padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px;" class="analytics-grid-wrap">
+      
+      <!-- Tabel Distribusi Tingkat Keparahan -->
+      <div>
+        <h4 style="font-size: 0.85rem; font-weight: 700; color: #475569; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.03em;">
+          <i class="bi bi-shield-exclamation" style="color: #2d6a4f;"></i> Distribusi Tingkat Keparahan
+        </h4>
+        <div class="admin-table-container" style="border: 1px solid #e2ece6; border-radius: 14px;">
+          <table class="admin-data-table">
+            <thead>
+              <tr>
+                <th>Label Klasifikasi</th>
+                <th style="text-align: right;">Akumulasi Kasus</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for label, count in severity_breakdown %}
+                {% set l_lower = (label or '') | lower %}
+                <tr>
+                  <td>
+                    {% if 'ringan' in l_lower %}
+                      <span class="badge-severity badge-ringan"><i class="bi bi-circle-fill" style="font-size: 0.5rem;"></i> {{ label }}</span>
+                    {% elif 'sedang' in l_lower %}
+                      <span class="badge-severity badge-sedang"><i class="bi bi-circle-fill" style="font-size: 0.5rem;"></i> {{ label }}</span>
+                    {% elif 'sangat' in l_lower %}
+                      <span class="badge-severity badge-sangat-parah"><i class="bi bi-circle-fill" style="font-size: 0.5rem;"></i> {{ label }}</span>
+                    {% elif 'parah' in l_lower %}
+                      <span class="badge-severity badge-parah"><i class="bi bi-circle-fill" style="font-size: 0.5rem;"></i> {{ label }}</span>
+                    {% else %}
+                      <span class="badge-severity" style="background: #f1f5f9; color: #475569;">{{ label or 'Tidak Diketahui' }}</span>
+                    {% endif %}
+                  </td>
+                  <td style="text-align: right;">
+                    <strong style="background: #f8faf9; padding: 4px 12px; border-radius: 8px; border: 1px solid #e2ece6;">{{ count }} Kasus</strong>
+                  </td>
+                </tr>
+              {% else %}
+                <tr><td colspan="2" style="text-align: center; color: #64748b; padding: 24px;">Belum ada rekam data diagnostik keparahan.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tabel Distribusi Jenis Sebum Kulit -->
+      <div>
+        <h4 style="font-size: 0.85rem; font-weight: 700; color: #475569; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.03em;">
+          <i class="bi bi-droplet-fill" style="color: #0284c7;"></i> Distribusi Tipe Sebum / Jenis Kulit
+        </h4>
+        <div class="admin-table-container" style="border: 1px solid #e2ece6; border-radius: 14px;">
+          <table class="admin-data-table">
+            <thead>
+              <tr>
+                <th>Tipe Kulit</th>
+                <th style="text-align: right;">Akumulasi Kasus</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for label, count in skin_type_breakdown %}
+                <tr>
+                  <td>
+                    <span class="badge-severity badge-skin"><i class="bi bi-water"></i> {{ label or 'Tidak Diketahui' }}</span>
+                  </td>
+                  <td style="text-align: right;">
+                    <strong style="background: #f8faf9; padding: 4px 12px; border-radius: 8px; border: 1px solid #e2ece6;">{{ count }} Kasus</strong>
+                  </td>
+                </tr>
+              {% else %}
+                <tr><td colspan="2" style="text-align: center; color: #64748b; padding: 24px;">Belum ada rekam data tipe kulit.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

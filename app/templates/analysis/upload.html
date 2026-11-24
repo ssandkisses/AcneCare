@@ -45,6 +45,8 @@
     border-radius: 24px;
     padding: 32px;
     box-shadow: 0 10px 30px -10px rgba(45, 106, 79, 0.07);
+    position: relative;
+    overflow: hidden;
   }
 
   .interactive-card {
@@ -447,12 +449,12 @@
     transition: width 0.4s ease;
   }
 
-  /* Modal Kamera Langsung (Pop-up Standar Sudut 45°) */
+  /* Modal Kamera Langsung */
   .cam-dialog { 
     background: #ffffff; 
-    border-radius: 28px; 
-    padding: 28px 24px; 
-    width: min(94vw, 520px); 
+    border-radius: 24px; 
+    padding: 20px 20px; 
+    width: min(92vw, 380px); 
     max-height: 94vh; 
     overflow: auto; 
     text-align: center; 
@@ -462,68 +464,115 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     border-bottom: 1px solid #edf2ef;
-    padding-bottom: 12px;
+    padding-bottom: 10px;
   }
   .cam-stage { 
     position: relative; 
     display: block; 
     width: 100%;
-    border-radius: 20px; 
+    max-width: 300px;
+    margin: 0 auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 18px; 
     overflow: hidden; 
     background: #0f172a; 
-    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.15);
+    box-shadow: 0 8px 20px -5px rgba(0,0,0,0.15);
   }
   .cam-stage video { 
     display: block; 
     width: 100%; 
-    height: auto; 
-    max-height: 52vh; 
+    height: 100%; 
     object-fit: cover;
+    transform: scaleX(-1);
   }
-  .cam-stage video.mirrored { transform: scaleX(-1); }
   .cam-guide { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .cam-guide.flipped { transform: scaleX(-1); }
-  .cam-guide .g-line { fill: none; stroke: rgba(255, 255, 255, 0.95); stroke-width: 2.5; stroke-dasharray: 7 6; vector-effect: non-scaling-stroke; }
-  .cam-guide .g-axis { fill: none; stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.5; stroke-dasharray: 3 5; vector-effect: non-scaling-stroke; }
+  .cam-guide .g-line { fill: none; stroke: rgba(255, 255, 255, 0.95); stroke-width: 2; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; }
+  .cam-guide .g-axis { fill: none; stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.2; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
   
   .cam-footer-section {
     background: #f8faf8;
-    border-radius: 18px;
-    padding: 14px 16px;
-    margin-top: 16px;
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-top: 12px;
     border: 1px solid #e1ebe5;
   }
-  .cam-hint { font-size: 0.84rem; color: #334155; margin: 0 0 4px; line-height: 1.5; font-weight: 500; }
-  .cam-note { font-size: 0.74rem; color: #64748b; margin: 0 0 14px; }
-  .cam-error { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 12px; padding: 10px 14px; font-size: 0.82rem; margin: 10px 0; text-align: left; }
+  .cam-hint { font-size: 0.78rem; color: #334155; margin: 0 0 2px; line-height: 1.4; font-weight: 500; }
+  .cam-note { font-size: 0.7rem; color: #64748b; margin: 0; }
+  .cam-error { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 8px 12px; font-size: 0.78rem; margin: 8px 0; text-align: left; }
   
-  .cam-buttons { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .cam-buttons { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 12px; }
   .btn-cam-primary {
     background: linear-gradient(135deg, #2d6a4f 0%, #1b4332 100%);
     color: #ffffff;
     border: none;
-    border-radius: 14px;
-    padding: 11px 24px;
+    border-radius: 12px;
+    padding: 10px 20px;
     font-weight: 700;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     cursor: pointer;
-    box-shadow: 0 4px 15px rgba(45, 106, 79, 0.25);
+    box-shadow: 0 4px 12px rgba(45, 106, 79, 0.25);
     transition: all 0.2s;
   }
   .btn-cam-primary:hover {
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(45, 106, 79, 0.32);
+    box-shadow: 0 5px 16px rgba(45, 106, 79, 0.32);
   }
-  .btn-cam-ghost { background: #f1f5f9; color: #334155; border: none; border-radius: 14px; padding: 11px 16px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: background 0.2s; }
+  .btn-cam-ghost { background: #f1f5f9; color: #334155; border: none; border-radius: 12px; padding: 10px 14px; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: background 0.2s; }
   .btn-cam-ghost:hover { background: #e2e8f0; }
+
+  .main-content > .alert, .main-content .flashes, .main-content .flash-messages {
+    display: none !important;
+  }
+
+  .popup-center-box-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 40;
+    padding: 20px;
+    animation: fadeInPopup 0.25s ease-out forwards;
+  }
+
+  .popup-center-card {
+    background: #ffffff;
+    border: 1px solid #fecaca;
+    border-left: 5px solid #ef4444;
+    color: #991b1b;
+    padding: 18px 22px;
+    border-radius: 18px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 20px 25px -5px rgba(239, 68, 68, 0.15), 0 8px 10px -6px rgba(239, 68, 68, 0.1);
+    animation: scaleUpPopup 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  @keyframes fadeInPopup {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scaleUpPopup {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
 </style>
 
-<!-- POP-UP PANDUAN POSISI FOTO (Standar Dataset Klinis 45°) -->
+<!-- POP-UP PANDUAN POSISI FOTO -->
 <div class="modal-overlay" id="introGuideModal" role="dialog" aria-modal="true" aria-label="Panduan posisi pengambilan foto">
   <div class="guide-modal-content">
-    <span class="analysis-eyebrow" style="margin-bottom: 8px;">Standar Dataset Klinis (45°)</span>
+    <span class="analysis-eyebrow" style="margin-bottom: 8px;">Panduan Foto</span>
 
     <div class="guide3d-box" id="guide3d">
       <svg class="animated-face-svg" id="guide3d-fallback" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 120px; height: 120px;" aria-hidden="true">
@@ -540,7 +589,7 @@
 
     <h3 style="font-size: 1.2rem; font-weight: 800; color: #102a1e; margin-bottom: 6px;">Posisi Pengambilan Foto Optimal</h3>
     <p style="font-size: 0.84rem; color: #64748b; line-height: 1.5; margin-bottom: 0;">
-      Model AI dilatih berdasarkan standar klinis (fokus pada setengah wajah / sudut 45°) untuk mendeteksi tingkat keparahan jerawat secara akurat.
+      Foto dari sisi samping memperlihatkan pipi lebih jelas sehingga lesi lebih mudah terdeteksi. Hasil terbaik didapat dengan pencahayaan merata.
     </p>
 
     <div class="guide-steps-list">
@@ -565,43 +614,55 @@
 </div>
 
 <div class="analysis-wrapper">
-  
   <!-- Header Halaman -->
   <div style="margin-bottom: 28px;">
     <div class="analysis-eyebrow">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-      Skrining Standar Klinis
+      Panduan Foto
     </div>
-    <h1 style="font-size: 2rem; font-weight: 800; color: #102a1e; margin-bottom: 6px; letter-spacing: -0.02em;">Unggah Foto Sisi Wajah (45°)</h1>
-    <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 0;">Gunakan sudut miring 45 derajat sesuai standar dataset klinis agar analisis tingkat keparahan jerawat pada pipi menghasilkan akurasi optimal.</p>
+    <h1 style="font-size: 2rem; font-weight: 800; color: #102a1e; margin-bottom: 6px; letter-spacing: -0.02em;">Unggah Foto</h1>
+    <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 0;">Gunakan sudut miring sekitar 45 derajat agar area pipi terlihat jelas dan analisis lebih mudah dilakukan.</p>
     <button type="button" class="btn-guide-reopen" id="btn-show-guide">Lihat panduan foto</button>
   </div>
 
   <div class="analysis-grid">
-    
     <!-- Kolom Kiri: Form Upload -->
     <div>
-      <div class="acne-card interactive-card">
+      <div class="acne-card interactive-card" id="uploadCardContainer">
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="popup-center-box-overlay" id="flashPopupOverlay">
+                <div class="popup-center-card" role="alert">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink: 0; color: #ef4444;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <span style="line-height: 1.4;">{{ message }}</span>
+                  </div>
+                  <button type="button" onclick="closeFlashPopup()" style="background:none; border:none; cursor:pointer; font-size:1.1rem; color:inherit; opacity:0.7; padding: 4px;" title="Tutup">✕</button>
+                </div>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
         <form method="POST" action="{{ url_for('analysis.upload') }}" enctype="multipart/form-data" id="upload-form">
           
-          <!-- Dropzone State: Kosong -->
           <div class="acne-dropzone" id="dropzone">
             <div id="dropzone-empty">
               <div class="dropzone-circle-icon">
                 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
               </div>
-              <h3 style="font-size: 1.15rem; font-weight: 700; color: #1e293b; margin-bottom: 6px;">Tarik &amp; letakkan foto sudut 45° di sini</h3>
+              <h3 style="font-size: 1.15rem; font-weight: 700; color: #1e293b; margin-bottom: 6px;">Tarik &amp; letakkan foto di sini</h3>
               <p style="color: #64748b; font-size: 0.88rem; margin-bottom: 16px;">atau gunakan kamera langsung di bawah</p>
               
-              <!-- Tombol Unggah Foto dengan Dropdown Pilihan -->
               <div class="upload-dropdown-container">
                 <button type="button" class="btn-acne-primary" id="btn-upload-dropdown" style="padding: 10px 24px; font-size: 0.88rem; border-radius: 14px;" aria-haspopup="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                  <span>Unggah Foto Samping</span>
+                  <span>Unggah Foto</span>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
 
-                <!-- Menu Pilihan (Dropdown) -->
                 <div class="upload-menu" id="uploadMenu">
                   <button type="button" class="upload-menu-item" id="menu-choose-file">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
@@ -609,7 +670,7 @@
                   </button>
                   <button type="button" class="upload-menu-item" id="menu-open-camera">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                    Buka Kamera Samping (45°)
+                    Ambil Foto dengan Kamera
                   </button>
                 </div>
               </div>
@@ -622,7 +683,6 @@
               <p style="font-size: 0.75rem; color: #94a3b8; margin-top: 10px; margin-bottom: 0;">Ukuran gambar maksimal 8 MB</p>
             </div>
 
-            <!-- Dropzone State: Preview -->
             <div id="dropzone-preview" style="display: none; text-align: center;">
               <div class="preview-wrapper">
                 <img id="preview-img" src="" alt="Pratinjau Foto Wajah">
@@ -633,11 +693,9 @@
             </div>
           </div>
 
-          <!-- Input File Asli Backend Flask -->
           <input type="file" id="image-input" name="image" accept=".jpg,.jpeg,.png" required style="display:none;">
           <input type="file" id="native-camera-input" accept="image/*" capture="user" style="display:none;">
 
-          <!-- Tombol Mulai Analisis -->
           <div style="text-align: center; margin-top: 24px;">
             <button type="submit" id="submit-btn" class="btn-acne-primary" style="width: 100%; max-width: 320px;" disabled>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
@@ -676,11 +734,10 @@
           </li>
         </ul>
 
-        <!-- Kotak Informasi Privasi Terlindungi -->
         <div style="padding: 14px 16px; background: #eef6f1; border-radius: 14px; border-left: 3px solid #2d6a4f;">
           <div style="font-weight: 700; color: #1b4332; font-size: 0.82rem;">Privasi Terlindungi</div>
           <div style="font-size: 0.76rem; color: #52796f; margin-top: 2px; line-height: 1.4;">
-            Foto hanya diproses untuk inferensi model CNN &amp; KBS AcneCare, tidak disebarluaskan.
+            Foto disimpan di server untuk riwayat akunmu dan tidak dibagikan ke pihak lain.
           </div>
         </div>
       </div>
@@ -689,15 +746,15 @@
   </div>
 </div>
 
-<!-- Modal Kamera Langsung (Pop-up Standar) -->
+<!-- Modal Kamera Langsung -->
 <div class="modal-overlay" id="cameraModal" role="dialog" aria-modal="true" aria-label="Ambil foto dengan kamera">
   <div class="cam-dialog">
     <div class="cam-header-section">
       <div style="text-align: left;">
-        <h3 style="font-size: 1.15rem; font-weight: 800; color: #102a1e; margin: 0 0 2px;">Kamera Skrining Wajah (45°)</h3>
-        <p style="font-size: 0.78rem; color: #64748b; margin: 0;">Posisikan sisi wajah miring menghadap garis panduan</p>
+        <h3 style="font-size: 1.05rem; font-weight: 800; color: #102a1e; margin: 0 0 2px;">Kamera Skrining Wajah (45°)</h3>
+        <p style="font-size: 0.74rem; color: #64748b; margin: 0;">Posisikan sisi wajah miring menghadap garis panduan</p>
       </div>
-      <button type="button" class="btn-cam-ghost" id="btn-cam-close" style="padding: 6px 14px;">Tutup</button>
+      <button type="button" class="btn-cam-ghost" id="btn-cam-close" style="padding: 4px 10px; font-size: 0.75rem;">Tutup</button>
     </div>
 
     <div>
@@ -715,19 +772,17 @@
     <div class="cam-error" id="cam-error"></div>
 
     <div class="cam-footer-section">
-      <p class="cam-hint" id="cam-hint" style="text-align: center;">Miringkan wajah sekitar 45°. Sejajarkan batang hidung dengan garis panduan agar area pipi tersorot optimal.</p>
-      <p class="cam-note" style="text-align: center;">Foto bersifat privat dan tidak akan dikirim sebelum Anda menekan tombol Analisis.</p>
+      <p class="cam-hint" style="text-align: center;">Miringkan wajah sekitar 45°. Sejajarkan batang hidung dengan garis panduan.</p>
+      <p class="cam-note" style="text-align: center;">Foto bersifat privat dan aman.</p>
     </div>
 
     <div class="cam-buttons">
       <button type="button" class="btn-cam-primary" id="btn-cam-shot">Jepret Foto Samping</button>
-      <button type="button" class="btn-cam-ghost" id="btn-cam-switch">Ganti Kamera</button>
-      <button type="button" class="btn-cam-ghost" id="btn-guide-flip">Balik Sisi</button>
     </div>
   </div>
 </div>
 
-<!-- Modal Loading Animasi Saat Memproses AI -->
+<!-- Modal Loading -->
 <div class="modal-overlay" id="loadingModal">
   <div class="modal-dialog-custom">
     <div class="scanning-ring-box">
@@ -756,6 +811,72 @@
 <script src="{{ url_for('static', filename='js/panduan-3d.js') }}"></script>
 
 <script>
+  let clientPopupTimer = null;
+
+  function closeFlashPopup() {
+    const popup = document.getElementById('flashPopupOverlay');
+    if (popup) {
+      if (clientPopupTimer) {
+        clearTimeout(clientPopupTimer);
+        clientPopupTimer = null;
+      }
+      popup.style.opacity = '0';
+      popup.style.transition = 'opacity 0.25s ease';
+      setTimeout(() => popup.remove(), 250);
+    }
+  }
+
+  function showClientPopup(message) {
+    const cardContainer = document.getElementById('uploadCardContainer');
+    if (!cardContainer) return;
+
+    const existing = document.getElementById('flashPopupOverlay');
+    if (existing) existing.remove();
+    if (clientPopupTimer) clearTimeout(clientPopupTimer);
+
+    const overlay = document.createElement('div');
+    overlay.className = 'popup-center-box-overlay';
+    overlay.id = 'flashPopupOverlay';
+
+    const card = document.createElement('div');
+    card.className = 'popup-center-card';
+    card.setAttribute('role', 'alert');
+
+    const leftDiv = document.createElement('div');
+    leftDiv.style.cssText = 'display: flex; align-items: center; gap: 12px;';
+    leftDiv.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink: 0; color: #ef4444;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
+
+    const textSpan = document.createElement('span');
+    textSpan.style.lineHeight = '1.4';
+    textSpan.textContent = message;
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.title = 'Tutup';
+    closeBtn.style.cssText = 'background:none; border:none; cursor:pointer; font-size:1.1rem; color:inherit; opacity:0.7; padding: 4px;';
+    closeBtn.textContent = '✕';
+    closeBtn.addEventListener('click', closeFlashPopup);
+
+    leftDiv.appendChild(textSpan);
+    card.appendChild(leftDiv);
+    card.appendChild(closeBtn);
+    overlay.appendChild(card);
+    cardContainer.appendChild(overlay);
+
+    clientPopupTimer = setTimeout(() => {
+      closeFlashPopup();
+    }, 4500);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const popup = document.getElementById('flashPopupOverlay');
+    if (popup) {
+      clientPopupTimer = setTimeout(() => {
+        closeFlashPopup();
+      }, 4500);
+    }
+  });
+
   const dropzone = document.getElementById('dropzone');
   const input = document.getElementById('image-input');
   const empty = document.getElementById('dropzone-empty');
@@ -769,7 +890,6 @@
   const modalImgPreview = document.getElementById('modal-img-preview');
   const progressFill = document.getElementById('progressFill');
 
-  // ---------- Pop-up panduan (animasi 3D) ----------
   const introGuideModal = document.getElementById('introGuideModal');
   const closeIntroBtn = document.getElementById('btn-close-intro-guide');
   const showGuideBtn = document.getElementById('btn-show-guide');
@@ -807,7 +927,6 @@
   try { guideSeen = sessionStorage.getItem(GUIDE_SEEN_KEY) === '1'; } catch (e) {}
   if (!guideSeen) openIntroGuide();
 
-  // ---------- Dropdown tombol "Unggah Foto" ----------
   const uploadDropdownBtn = document.getElementById('btn-upload-dropdown');
   const uploadMenu = document.getElementById('uploadMenu');
   const menuChooseFile = document.getElementById('menu-choose-file');
@@ -826,11 +945,11 @@
     uploadMenu.classList.remove('show');
   });
 
-  // ---------- Pratinjau & drag-drop ----------
   function showPreview(file) {
     if (!file) return;
     if (!file.type.match('image.*')) {
-      alert('Pilih file berformat gambar (PNG, JPG, JPEG).');
+      input.value = '';
+      showClientPopup('Pilih file berformat gambar (PNG, JPG, JPEG).');
       return;
     }
     const reader = new FileReader();
@@ -913,8 +1032,6 @@
     const errBox = document.getElementById('cam-error');
     const shotBtn = document.getElementById('btn-cam-shot');
     const closeBtn = document.getElementById('btn-cam-close');
-    const switchBtn = document.getElementById('btn-cam-switch');
-    const flipBtn = document.getElementById('btn-guide-flip');
     const guideSvg = document.getElementById('cam-guide');
     const gHalfPath = document.getElementById('guide-halfpath');
     const gAxis = document.getElementById('guide-axis');
@@ -974,7 +1091,6 @@
           audio: false
         });
         video.srcObject = stream;
-        video.classList.toggle('mirrored', facing === 'user');
         await video.play();
         layoutGuide();
       } catch (err) {
@@ -999,7 +1115,7 @@
         dt.items.add(file);
         mainInput.files = dt.files;
       } catch (e) {
-        alert('Gagal memuat file foto.');
+        showClientPopup('Gagal memuat file foto.');
         return;
       }
       showPreview(file);
@@ -1011,11 +1127,25 @@
         return;
       }
       const vw = video.videoWidth, vh = video.videoHeight;
-      const scale = Math.min(1, MAX_SIDE / Math.max(vw, vh));
+      const size = Math.min(vw, vh);
+      const sx = (vw - size) / 2;
+      const sy = (vh - size) / 2;
+
+      const scale = Math.min(1, MAX_SIDE / size);
+      const targetSize = Math.round(size * scale);
+
       const canvas = document.createElement('canvas');
-      canvas.width = Math.round(vw * scale);
-      canvas.height = Math.round(vh * scale);
-      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+      canvas.width = targetSize;
+      canvas.height = targetSize;
+      const ctx = canvas.getContext('2d');
+
+      if (facing === 'user') {
+        ctx.translate(targetSize, 0);
+        ctx.scale(-1, 1);
+      }
+
+      ctx.drawImage(video, sx, sy, size, size, 0, 0, targetSize, targetSize);
+
       canvas.toBlob(blob => {
         if (!blob) { showError('Gagal mengambil gambar.'); return; }
         setFile(new File([blob], 'selfie_side_' + Date.now() + '.jpg', { type: 'image/jpeg' }));
@@ -1026,11 +1156,6 @@
     menuOpenCamera.addEventListener('click', openCamera);
     closeBtn.addEventListener('click', closeCamera);
     shotBtn.addEventListener('click', capture);
-    switchBtn.addEventListener('click', () => {
-      facing = facing === 'user' ? 'environment' : 'user';
-      startCamera();
-    });
-    flipBtn.addEventListener('click', () => guideSvg.classList.toggle('flipped'));
     video.addEventListener('loadedmetadata', layoutGuide);
     if (window.ResizeObserver) new ResizeObserver(layoutGuide).observe(stage);
     window.addEventListener('resize', layoutGuide);

@@ -99,7 +99,7 @@
     color: #0f172a;
   }
 
-  /* Styling Tombol Kembali (Back Button) */
+  /* Styling Tombol Kembali */
   .btn-back-history {
     display: inline-flex;
     align-items: center;
@@ -114,7 +114,6 @@
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
   }
-
   .btn-back-history:hover {
     background: #2d6a4f;
     color: #ffffff;
@@ -123,13 +122,12 @@
     box-shadow: 0 6px 16px rgba(45, 106, 79, 0.2);
   }
 
-  /* ================= TOMBOL AKSI BAWAH (DESKTOP & RESPONSIVE MOBILE) ================= */
+  /* Tombol Aksi Bawah */
   .result-actions-wrapper {
     margin-top: 24px;
     display: flex;
     gap: 12px;
   }
-
   .btn-res-action {
     display: inline-flex;
     align-items: center;
@@ -143,33 +141,29 @@
     transition: all 0.2s ease;
     white-space: nowrap;
   }
-
   .btn-res-primary {
     background: #2d6a4f;
     color: #ffffff !important;
     border: 1px solid #2d6a4f;
     box-shadow: 0 4px 14px rgba(45, 106, 79, 0.25);
   }
-
   .btn-res-primary:hover {
     background: #1b4332;
     border-color: #1b4332;
     color: #ffffff !important;
     transform: translateY(-1px);
   }
-
   .btn-res-outline {
     background: #ffffff;
     color: #2d6a4f !important;
     border: 1.5px solid #2d6a4f;
   }
-
   .btn-res-outline:hover {
     background: #f4fbf6;
     color: #1b4332 !important;
   }
 
-  /* Styling Kotak Peringatan / Disclaimer Merah (Lebar Penuh Kotak Atas & Normal Wrap) */
+  /* Kotak Disclaimer Merah */
   .disclaimer-box-red {
     background-color: #fdf2f2;
     border-left: 5px solid #d9534f;
@@ -184,7 +178,6 @@
     display: block;
     box-sizing: border-box;
   }
-
   .disclaimer-box-title {
     font-weight: 700;
     margin-bottom: 6px;
@@ -195,28 +188,11 @@
     color: #a94442;
   }
 
-  /* Penyesuaian Ukuran Ringkas Khusus di Layar Ponsel / Mobile */
   @media (max-width: 640px) {
-    .result-actions-wrapper {
-      gap: 8px;
-      margin-top: 18px;
-    }
-
-    .btn-res-action {
-      flex: 1;
-      padding: 8px 12px !important;
-      font-size: 0.78rem !important;
-      border-radius: 10px !important;
-      gap: 5px;
-    }
-
-    .btn-res-action i {
-      font-size: 0.88rem !important;
-    }
+    .result-actions-wrapper { gap: 8px; margin-top: 18px; }
+    .btn-res-action { flex: 1; padding: 8px 12px !important; font-size: 0.78rem !important; }
   }
 
-  /* Kartu gambar lebih kecil: kolom gambar dipersempit, tinggi gambar dibatasi.
-     Ubah 340px (lebar kolom) dan 480px (tinggi maks) kalau mau lebih kecil/besar. */
   .result-grid-top {
     grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
   }
@@ -227,18 +203,132 @@
     object-fit: contain;
   }
   @media (max-width: 960px) {
-    .result-grid-top {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .result-grid-top .result-image img {
-      max-height: 420px;
-    }
+    .result-grid-top { grid-template-columns: minmax(0, 1fr); }
+    .result-grid-top .result-image img { max-height: 420px; }
+  }
+
+  /* ================= INTERACTIVE UI/UX MICRO-ANIMATIONS ================= */
+  .routine-block {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed #e2e8f0;
+  }
+  .routine-block:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .routine-time-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  .time-pagi { background: #fef3c7; color: #92400e; }
+  .time-malam { background: #ede9fe; color: #5b21b6; }
+  .time-avoid { background: #fee2e2; color: #991b1b; }
+
+  /* EFEK INTERAKTIF: KARTU NAIK & BERSINAR SAAT DI-HOVER / DISENTUH */
+  .ingredients-criteria-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .ingredients-criteria-list li {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-700);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    
+    /* Properti Transisi Halus untuk Efek Interaktif */
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  }
+
+  /* Efek Saat Kursor Mendekat (Hover) atau HP Disentuh (Active) */
+  .ingredients-criteria-list li:hover,
+  .ingredients-criteria-list li:active {
+    transform: translateY(-4px);
+    background: #ffffff;
+    border-color: #52b788;
+    box-shadow: 0 10px 25px -5px rgba(45, 106, 79, 0.12), 0 8px 10px -6px rgba(45, 106, 79, 0.08);
+  }
+
+  .criteria-item-title {
+    font-weight: 700;
+    color: #1b4332;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .ingredients-criteria-list li:hover .criteria-item-title {
+    color: #2d6a4f;
+  }
+
+  .criteria-item-desc {
+    color: var(--ink-600);
+    font-size: 0.85rem;
+  }
+
+  /* Avoid list interaktif juga */
+  .avoid-criteria-list li {
+    background: #fdf2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    transition: all 0.25s ease;
+    cursor: default;
+  }
+  .avoid-criteria-list li:hover {
+    transform: translateY(-2px);
+    background: #fee2e2;
+    box-shadow: 0 6px 15px rgba(239, 68, 68, 0.1);
+  }
+
+  /* List Edukasi */
+  .education-ordered-list {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 0.9rem;
+    color: var(--ink-700);
+    line-height: 1.65;
+  }
+  .education-ordered-list li {
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+  .education-ordered-list li:hover {
+    color: #1b4332;
+  }
+  .education-ordered-list li::marker {
+    font-weight: 700;
+    color: #2d6a4f;
   }
 </style>
 
 <div class="page-head" style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px;">
   <div style="display: flex; align-items: center; gap: 14px;">
-    <!-- Tombol Kembali ke Riwayat -->
     <a href="{{ url_for('analysis.history') }}" class="btn-back-history" title="Kembali ke Riwayat">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <line x1="19" y1="12" x2="5" y2="12"></line>
@@ -257,14 +347,10 @@
   {% endif %}
 </div>
 
-<!-- Hitung variabel persentase di luar tag HTML -->
 {% set sev_pct = ((analysis.severity_confidence * 100) | round(1)) ~ '%' %}
 {% set skin_pct = ((analysis.skin_type_confidence * 100) | round(1)) ~ '%' %}
 
-<!-- WRAPPER UTAMA -->
 <div style="position: relative;">
-
-  <!-- KONTEN HASIL -->
   {% if not current_user.is_authenticated %}
   <div class="guest-blur-locked">
   {% else %}
@@ -279,7 +365,6 @@
       <div class="card">
         <div class="card-head"><h3>Klasifikasi</h3></div>
 
-        <!-- BADGE LESION COUNT (YOLOv8 DETEKSI JERAWAT) -->
         <div style="background: #f8faf9; border: 1px solid #d8f3dc; border-radius: 12px; padding: 12px 16px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between;">
           <div>
             <span style="font-size: 0.75rem; font-weight: 700; color: #52b788; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 2px;">
@@ -295,23 +380,21 @@
         </div>
 
         <p style="font-size:0.76rem;color:var(--ink-400);margin:-6px 0 16px;line-height:1.5;">
-          Kelas keparahan mengacu pada kriteria Hayashi (berbasis jumlah lesi) dan diprediksi CNN dari seluruh gambar. Jumlah lesi dari YOLO hanya perkiraan dan bisa lebih sedikit dari jumlah sebenarnya, sehingga tidak selalu sejalan dengan kelas.
+          Kelas keparahan mengacu pada kriteria Hayashi (berbasis jumlah lesi) dan diprediksi CNN dari seluruh gambar. Jumlah lesi dari YOLO hanya perkiraan dan dapat berbeda dari jumlah sebenarnya, sehingga tidak selalu sejalan dengan kelas.
         </p>
 
-        <!-- SEVERITY CLASSIFICATION -->
         <div style="margin-bottom:18px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <span style="font-size:0.85rem;color:var(--ink-600);">Tingkat Keparahan — {{ rec.severity.rule_id }}</span>
+            <span style="font-size:0.85rem;color:var(--ink-600);">Tingkat Keparahan</span>
             <span class="badge badge-sev-{{ analysis.severity_label | lower | replace(' ', '-') }}"><span class="badge-dot"></span>{{ analysis.severity_label }}</span>
           </div>
           <div class="confidence-bar"><div class="confidence-bar-fill" style="width: var(--fill-w, 0%);" data-w="{{ sev_pct }}"></div></div>
           <div style="font-size:0.78rem;color:var(--ink-400);margin-top:4px;">Confidence {{ sev_pct }}</div>
         </div>
 
-        <!-- SKIN TYPE CLASSIFICATION -->
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <span style="font-size:0.85rem;color:var(--ink-600);">Jenis Kulit — {{ rec.skin_type.rule_id }}</span>
+            <span style="font-size:0.85rem;color:var(--ink-600);">Jenis Kulit</span>
             <span class="badge badge-skin-{{ analysis.skin_type_label | lower }}"><span class="badge-dot"></span>{{ analysis.skin_type_label }}</span>
           </div>
           <div class="confidence-bar"><div class="confidence-bar-fill" style="width: var(--fill-w, 0%);" data-w="{{ skin_pct }}"></div></div>
@@ -320,37 +403,63 @@
       </div>
     </div>
 
-    <!-- Kotak Strip Urgensi (Framing & Konsultasi Sistem Pakar) -->
     <div class="urgency-strip urgency-{{ rec.severity.urgency }}">
       <strong>{{ rec.severity.framing }}</strong><br>
       {{ rec.severity.consultation }}
     </div>
 
     <div class="result-grid">
+      <!-- KARTU 1: KRITERIA KANDUNGAN PRODUK -->
       <div class="card">
-        <div class="card-head"><h3>Rutinitas Perawatan</h3></div>
+        <div class="card-head"><h3>Kriteria Kandungan Produk</h3></div>
+        
         <div class="routine-block">
-          <div class="time">PAGI</div>
-          <ul>{% for step in rec.skin_type.routine.pagi %}<li>{{ step }}</li>{% endfor %}</ul>
+          <div class="routine-time-badge time-pagi">
+            <i class="bi bi-sun-fill"></i> RUTINITAS PAGI
+          </div>
+          <ul class="ingredients-criteria-list" data-routine-type="pagi">
+            {% for step in rec.skin_type.routine.pagi %}
+              <li data-raw-step="{{ step }}"></li>
+            {% endfor %}
+          </ul>
         </div>
+
         <div class="routine-block">
-          <div class="time">MALAM</div>
-          <ul>{% for step in rec.skin_type.routine.malam %}<li>{{ step }}</li>{% endfor %}</ul>
+          <div class="routine-time-badge time-malam">
+            <i class="bi bi-moon-stars-fill"></i> RUTINITAS MALAM
+          </div>
+          <ul class="ingredients-criteria-list" data-routine-type="malam">
+            {% for step in rec.skin_type.routine.malam %}
+              <li data-raw-step="{{ step }}"></li>
+            {% endfor %}
+          </ul>
         </div>
+
         <div class="routine-block" style="margin-bottom:0;">
-          <div class="time" style="color:var(--sev-critical);">HINDARI</div>
-          <ul class="avoid-list">{% for item in rec.skin_type.avoid %}<li>{{ item }}</li>{% endfor %}</ul>
+          <div class="routine-time-badge time-avoid">
+            <i class="bi bi-ban"></i> BAHAN YANG HARUS DIHINDARI
+          </div>
+          <ul class="avoid-criteria-list">
+            {% for item in rec.skin_type.avoid %}
+              <li><i class="bi bi-x-circle"></i> {{ item }}</li>
+            {% endfor %}
+          </ul>
         </div>
       </div>
 
+      <!-- KARTU 2: EDUKASI & ANJURAN -->
       <div class="card">
         <div class="card-head"><h3>Edukasi &amp; Anjuran</h3></div>
-        <p style="color:var(--ink-800);">{{ rec.severity.education }}</p>
-        <p style="color:var(--ink-600);font-size:0.88rem;margin-top:10px;">{{ rec.skin_type.general_note }}</p>
+        
+        <div style="font-size: 0.9rem; color: var(--ink-700);">
+          <div style="font-weight: 700; color: #1b4332; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
+            <i class="bi bi-journal-check"></i> Panduan Perawatan &amp; Pantangan:
+          </div>
+          <div id="education-container" data-raw-edu="{{ rec.severity.education }}"></div>
+        </div>
       </div>
     </div>
 
-    <!-- Kotak Peringatan / Disclaimer Merah (Full Lebar Mengikuti Grid di Atas Tanpa Scroll Samping) -->
     <div class="disclaimer-box-red">
       <div class="disclaimer-box-title">
         <i class="bi bi-exclamation-triangle-fill"></i>
@@ -361,7 +470,6 @@
       </p>
     </div>
 
-    <!-- Area Tombol Aksi Bawah -->
     <div class="result-actions-wrapper">
       <a class="btn-res-action btn-res-outline" href="{{ url_for('analysis.history') }}">
         <i class="bi bi-clock-history"></i>
@@ -375,30 +483,25 @@
 
   </div>
 
-  <!-- POP-UP OVERLAY GEMBOK (MUNCUL JIKA TAMU) -->
   {% if not current_user.is_authenticated %}
   <div class="guest-lock-overlay">
     <div class="guest-lock-card">
       <div class="lock-badge-icon">
         <i class="bi bi-lock-fill"></i>
       </div>
-      
       <h2 style="font-size: 1.45rem; font-weight: 800; color: #0f172a; margin: 0 0 10px;">
         Hasil Analisis Kulitmu Siap! ✨
       </h2>
       <p style="font-size: 0.9rem; color: #64748b; line-height: 1.55; margin: 0 0 24px;">
         AI dan Sistem Pakar telah selesai mengklasifikasi kondisi kulitmu. Silakan daftar gratis atau masuk untuk membuka diagnosa keparahan, tipe sebum, dan rekomendasi perawatan harian.
       </p>
-
       <a href="{{ url_for('auth.register') }}" class="btn-guest-primary">
         <span>Daftar Gratis untuk Buka Hasil</span>
         <i class="bi bi-arrow-right"></i>
       </a>
-
       <a href="{{ url_for('auth.login') }}" class="btn-guest-secondary">
         Sudah punya akun? Masuk
       </a>
-
       <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid #f1f5f9; font-size: 0.76rem; color: #94a3b8;">
         Hasil pemindaian ini akan otomatis tersimpan di riwayat akun barumu.
       </div>
@@ -411,6 +514,51 @@
 <script>
   document.querySelectorAll('.confidence-bar-fill[data-w]').forEach(function(el) {
     el.style.width = el.getAttribute('data-w');
+  });
+
+  document.addEventListener("DOMContentLoaded", function() {
+    // 1. Format Kriteria Kandungan Produk
+    document.querySelectorAll(".ingredients-criteria-list li[data-raw-step]").forEach(function(li) {
+      let raw = li.getAttribute("data-raw-step");
+      let parts = raw.split(":");
+      if (parts.length >= 2) {
+        let productType = parts[0].trim();
+        let criteria = parts.slice(1).join(":").trim();
+        
+        let iconClass = "bi-droplet";
+        if (productType.toLowerCase().includes("moisturizer")) iconClass = "bi-shield-check";
+        if (productType.toLowerCase().includes("sunscreen")) iconClass = "bi-brightness-high";
+
+        li.innerHTML = `
+          <span class="criteria-item-title"><i class="bi ${iconClass}"></i> ${productType}</span>
+          <span class="criteria-item-desc">${criteria}</span>
+        `;
+      } else {
+        li.textContent = raw;
+      }
+    });
+
+    // 2. Format List Edukasi
+    const eduContainer = document.getElementById("education-container");
+    if (eduContainer) {
+      let rawText = eduContainer.getAttribute("data-raw-edu") || "";
+      let parts = rawText.split(/(?=\d+\.\s)/).filter(p => p.trim() !== "");
+
+      if (parts.length > 1) {
+        let ol = document.createElement("ol");
+        ol.className = "education-ordered-list";
+        parts.forEach(part => {
+          let li = document.createElement("li");
+          let cleaned = part.replace(/^\d+\.\s*/, "").trim();
+          li.textContent = cleaned;
+          ol.appendChild(li);
+        });
+        eduContainer.innerHTML = "";
+        eduContainer.appendChild(ol);
+      } else {
+        eduContainer.innerHTML = `<p style="margin:0; line-height: 1.6;">${rawText}</p>`;
+      }
+    }
   });
 </script>
 {% endblock %}

@@ -332,7 +332,7 @@
   <!-- 1. HERO BANNER -->
   <div class="hero-welcome-card">
     <h1 class="hero-title">
-      Hello, {{ current_user.full_name }}! 👋
+      Halo, {{ current_user.full_name }}! 👋
     </h1>
     <p class="hero-desc">
       Kondisi kulitmu menunjukkan perkembangan berkala. Siap untuk melakukan pemindaian AI hari ini?
@@ -340,17 +340,17 @@
 
     <a href="{{ url_for('analysis.upload') }}" class="btn-hero-action">
       <i class="bi bi-camera-fill"></i>
-      <span>Analyze Now</span>
+      <span>Analisis Sekarang</span>
     </a>
   </div>
 
   <!-- 2. FOUR SUMMARY METRIC CARDS -->
   <div class="stats-grid-4">
-    <!-- Card 1: Total Analysis -->
+    <!-- Card 1: Total Analisis -->
     <div class="stat-card-box">
       <div>
         <div class="stat-value">{{ total_scans or 0 }}</div>
-        <div class="stat-label">Total Analysis</div>
+        <div class="stat-label">Total Analisis</div>
         <div class="stat-sub">Catatan aktif</div>
       </div>
       <div class="stat-icon-pill" style="background: #d8f3dc; color: #1b4332;">
@@ -358,7 +358,7 @@
       </div>
     </div>
 
-    <!-- Card 2: Latest Result -->
+    <!-- Card 2: Hasil Terbaru -->
     <div class="stat-card-box">
       <div>
         <div class="stat-value" style="font-size: 1.5rem;">
@@ -368,7 +368,7 @@
             Clear
           {% endif %}
         </div>
-        <div class="stat-label">Latest Result</div>
+        <div class="stat-label">Hasil Terbaru</div>
         <div class="stat-sub">Terkini</div>
       </div>
       <div class="stat-icon-pill" style="background: #fef3c7; color: #b45309;">
@@ -376,7 +376,7 @@
       </div>
     </div>
 
-    <!-- Card 3: Confidence / Accuracy Realtime -->
+    <!-- Card 3: Rata-rata Keyakinan Model -->
     <div class="stat-card-box">
       <div>
         <div class="stat-value">
@@ -386,12 +386,12 @@
             0.0%
           {% endif %}
         </div>
-        <div class="stat-label">Average Confidence</div>
+        <div class="stat-label">Rata-rata Keyakinan Model</div>
         <div class="stat-sub">
           {% if avg_confidence >= 80 %}
-            Akurasi tinggi
+            Keyakinan tinggi
           {% elif avg_confidence >= 60 %}
-            Akurasi cukup
+            Keyakinan cukup
           {% else %}
             Belum ada data
           {% endif %}
@@ -402,11 +402,11 @@
       </div>
     </div>
 
-    <!-- Card 4: Recommendations -->
+    <!-- Card 4: Rekomendasi Dilihat -->
     <div class="stat-card-box">
       <div>
         <div class="stat-value">{{ total_scans or 0 }}</div>
-        <div class="stat-label">Recommendations Viewed</div>
+        <div class="stat-label">Rekomendasi Dilihat</div>
         <div class="stat-sub">Aturan pakar KBS</div>
       </div>
       <div class="stat-icon-pill" style="background: #f3e8ff; color: #7e22ce;">
@@ -421,9 +421,9 @@
     <!-- Left: Recent Activity Feed -->
     <div class="dash-panel">
       <div class="panel-header-row">
-        <h3 class="panel-header-title">Recent Activity</h3>
+        <h3 class="panel-header-title">Aktivitas Terbaru</h3>
         <a href="{{ url_for('analysis.history') }}" style="color: #2d6a4f; font-size: 0.85rem; font-weight: 700; text-decoration: none;">
-          View all <i class="bi bi-arrow-right"></i>
+          Lihat semua <i class="bi bi-arrow-right"></i>
         </a>
       </div>
 
@@ -437,7 +437,7 @@
               </div>
               <div>
                 <div class="activity-title">
-                  Analysis completed — {{ item.severity_label }} acne severity
+                  Analisis selesai — Keparahan {{ item.severity_label }}
                 </div>
                 <div class="activity-meta">
                   {{ item.created_at.strftime('%d %B %Y, %H:%M') }} WIB
@@ -485,13 +485,13 @@
       <div class="radar-circle-icon">
         <i class="bi bi-stars"></i>
       </div>
-      <h3 class="next-scan-title">Ready for your next scan?</h3>
+      <h3 class="next-scan-title">Siap untuk pemindaian berikutnya?</h3>
       <p class="next-scan-subtitle">
         Dapatkan wawasan kecerdasan buatan seketika untuk tingkat keparahan jerawat dan tipe sebum kulitmu.
       </p>
       <a href="{{ url_for('analysis.upload') }}" class="btn-wide-analyze">
         <i class="bi bi-camera"></i>
-        <span>Analyze Now</span>
+        <span>Analisis Sekarang</span>
       </a>
     </div>
 

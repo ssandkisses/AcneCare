@@ -1,143 +1,159 @@
 """
 Knowledge-Based System — Modul 1 (skin type) & Modul 2 (severity).
-
-Redesigned per dosbing-approved architecture: 12-rule combined system
-replaced by two INDEPENDENT modules. Output is limited to non-
-pharmacological basic skincare (cleanser/moisturizer/sunscreen) plus
-education/referral framing — no prescription-adjacent actives
-(Adapalene, Benzoyl Peroxide, etc.), per dermatologist input.
-
-*** DRAFT NOTICE ***
-The exact rule wording below (ST-01..03, SV-01..04) was NOT pulled from
-a finalized thesis table — it's reconstructed from the KBS-redesign
-decisions on file (module split, non-pharmacological scope, tiered
-referral). Cross-check this against your actual Tabel KBS / 3.6.3
-validation draft before treating it as final — wording, product
-categories, and referral thresholds are exactly the kind of thing an
-examiner will probe.
+Disesuaikan persis dengan Tabel 2.2 dan Tabel 2.3 draf skripsi.
 """
 from __future__ import annotations
-
-# ---------------------------------------------------------------------------
-# Modul 1 — Skin Type (ST-01 .. ST-03)
-# Binary classifier output: "Dry" | "Oily"
-# ---------------------------------------------------------------------------
 
 SKIN_TYPE_RULES = {
     "Oily": {
         "rule_id": "ST-01",
-        "cleanser": "Gel-based facial wash, oil-free, mengandung salicylic acid ringan untuk membantu mengontrol minyak berlebih.",
-        "moisturizer": "Pelembap ringan berbasis gel/water-based, berlabel non-comedogenic dan oil-free.",
-        "sunscreen": "Sunscreen oil-free dengan finish matte, SPF 30 ke atas, non-comedogenic.",
+        "cleanser": "Gel/foam, oil-free, bebas alkohol",
+        "moisturizer": "Ringan, oil-free, non-komedogenik (idealnya sekaligus ber-SPF 30+)",
+        "sunscreen": "Non-komedogenik, berbasis zinc oxide/titanium dioxide, bebas fragrance",
         "avoid": [
-            "Produk berbahan dasar minyak berat (mineral oil, coconut oil)",
-            "Krim oklusif/terlalu kaya yang dapat menyumbat pori",
+            "Produk berbahan dasar minyak (oil-based)",
+            "Produk berbahan dasar alkohol (alcohol-based)",
         ],
     },
     "Dry": {
         "rule_id": "ST-02",
-        "cleanser": "Cleanser krim/hidrasi, non-foaming, hindari kandungan sulfat yang menghilangkan minyak alami kulit.",
-        "moisturizer": "Pelembap kaya dengan ceramide dan/atau hyaluronic acid untuk membantu memperbaiki skin barrier.",
-        "sunscreen": "Sunscreen berbasis krim dengan kandungan pelembap tambahan, SPF 30 ke atas.",
+        "cleanser": "Lembut, tanpa busa tebal",
+        "moisturizer": "Krim/ointment (bukan losion)",
+        "sunscreen": "SPF 30+, broad-spectrum",
         "avoid": [
-            "Toner/astringent berbahan dasar alkohol",
-            "Eksfoliasi berlebihan (fisik maupun kimiawi)",
+            "Produk mengandung fragrance",
         ],
     },
 }
 
+# Dikosongkan total agar teks tambahan di bawah kartu edukasi hilang permanen
 SKIN_TYPE_GENERAL_NOTE = {
     "rule_id": "ST-03",
-    "text": (
-        "Terlepas dari jenis kulit, penggunaan sunscreen setiap hari dan "
-        "konsistensi rutinitas dasar (cleanser–moisturizer–sunscreen) adalah "
-        "faktor yang paling berpengaruh terhadap perbaikan kondisi kulit "
-        "jangka panjang."
-    ),
+    "text": "",
 }
 
-
-# ---------------------------------------------------------------------------
-# Modul 2 — Severity (SV-01 .. SV-04)
-# 4-class classifier output, Hayashi-derived grading
-# ---------------------------------------------------------------------------
-
 SEVERITY_RULES = {
-    "Ringan": {
+    "Mild": {
         "rule_id": "SV-01",
-        "framing": "Tingkat keparahan ringan — umumnya dapat dikelola dengan rutinitas basic skincare yang konsisten.",
+        "framing": "Terapkan basic skincare secara rutin untuk membantu menjaga kebersihan dan kesehatan kulit wajah.",
         "education": (
-            "Jerawat ringan biasanya berupa komedo dan papula dalam jumlah kecil. "
-            "Konsistensi rutinitas dan menghindari memencet jerawat adalah kunci utama."
+            "1. Hindari menyentuh atau memencet jerawat. Kebiasaan memencet, mengorek, "
+            "atau menggaruk jerawat dapat memperburuk kondisi kulit. "
+            "2. Bersihkan wajah secara lembut. Cuci wajah dua kali sehari dan setelah berkeringat. "
+            "Hindari menggosok wajah terlalu keras agar kulit tidak mengalami iritasi. "
+            "3. Pilih produk perawatan yang tepat. Hindari produk berbahan dasar minyak (oil-based) "
+            "atau yang bersifat komedogenik karena dapat menyumbat pori-pori."
         ),
-        "consultation": "Konsultasi ke dokter kulit tidak mendesak, namun disarankan bila tidak ada perbaikan dalam 6–8 minggu.",
+        "consultation": (
+            "Konsultasi dengan dokter spesialis kulit dapat dipertimbangkan, "
+            "terutama bila jerawat tidak kunjung membaik atau mengganggu kenyamanan dan kepercayaan diri. "
+            "Segera periksakan ke dokter apabila jerawat bertambah banyak dengan cepat atau muncul benjolan keras atau nyeri."
+        ),
         "urgency": "low",
     },
-    "Sedang": {
+    "Moderate": {
         "rule_id": "SV-02",
-        "framing": "Tingkat keparahan sedang — rutinitas basic skincare tetap penting, namun pantau perkembangannya lebih cermat.",
+        "framing": "Basic skincare membantu menjaga kesehatan kulit, tetapi kondisi kulit tetap perlu dipantau secara berkala.",
         "education": (
-            "Jumlah papula/pustula lebih banyak dan berisiko meninggalkan bekas. "
-            "Hindari eksfoliasi agresif yang dapat memperparah peradangan."
+            "1. Hindari menyentuh atau memencet jerawat. Kebiasaan memencet, mengorek, "
+            "atau menggaruk jerawat dapat memperburuk kondisi kulit. "
+            "2. Bersihkan wajah secara lembut. Cuci wajah dua kali sehari dan setelah berkeringat. "
+            "Hindari menggosok wajah terlalu keras agar kulit tidak mengalami iritasi. "
+            "3. Pilih produk perawatan yang tepat. Hindari produk berbahan dasar minyak (oil-based) "
+            "atau yang bersifat komedogenik karena dapat menyumbat pori-pori."
         ),
-        "consultation": "Disarankan konsultasi ke dokter kulit apabila tidak membaik dalam 4–6 minggu, atau lebih cepat bila muncul tanda peradangan meluas.",
+        "consultation": (
+            "Disarankan berkonsultasi dengan dokter spesialis kulit apabila tidak ada perbaikan "
+            "setelah perawatan rutin selama beberapa minggu. Segera periksakan ke dokter apabila jerawat "
+            "bertambah banyak dengan cepat atau muncul benjolan keras atau nyeri."
+        ),
         "urgency": "medium",
     },
-    "Parah": {
+    "Severe": {
         "rule_id": "SV-03",
-        "framing": "Tingkat keparahan parah — basic skincare berfungsi sebagai pendukung, bukan pengganti penanganan medis.",
+        "framing": "Basic skincare dapat membantu menjaga kondisi kulit, tetapi belum cukup untuk menangani jerawat yang sudah parah.",
         "education": (
-            "Pada tingkat ini risiko jaringan parut (scarring) meningkat signifikan. "
-            "Hindari penggunaan bahan aktif tanpa pengawasan dokter."
+            "1. Hindari menyentuh atau memencet jerawat. Kebiasaan memencet, mengorek, "
+            "atau menggaruk jerawat dapat memperburuk kondisi kulit. "
+            "2. Bersihkan wajah secara lembut. Cuci wajah dua kali sehari dan setelah berkeringat. "
+            "Hindari menggosok wajah terlalu keras agar kulit tidak mengalami iritasi. "
+            "3. Pilih produk perawatan yang tepat. Hindari produk berbahan dasar minyak (oil-based) "
+            "atau yang bersifat komedogenik karena dapat menyumbat pori-pori. "
+            "4. Jerawat pada tingkat ini dapat meninggalkan bekas permanen dan risikonya dapat meningkat bila penanganan tertunda."
         ),
-        "consultation": "Sangat disarankan untuk segera berkonsultasi ke dokter kulit guna penanganan lebih lanjut.",
+        "consultation": (
+            "Disarankan untuk berkonsultasi dengan dokter spesialis kulit guna mendapatkan "
+            "pemeriksaan dan penanganan yang sesuai dengan kondisi jerawat."
+        ),
         "urgency": "high",
     },
-    "Sangat Parah": {
+    "Very Severe": {
         "rule_id": "SV-04",
-        "framing": "Tingkat keparahan sangat parah — kondisi ini berada di luar cakupan basic skincare mandiri.",
+        "framing": "Basic skincare hanya berperan sebagai perawatan pendukung dan belum cukup untuk mengatasi jerawat dengan tingkat keparahan sangat tinggi.",
         "education": (
-            "Kondisi pada tingkat ini berisiko tinggi terhadap jaringan parut permanen dan "
-            "dapat berdampak pada kesejahteraan psikologis. Penanganan medis profesional diperlukan."
+            "1. Hindari menyentuh atau memencet jerawat. Kebiasaan memencet, mengorek, "
+            "atau menggaruk jerawat dapat memperburuk kondisi kulit. "
+            "2. Bersihkan wajah secara lembut. Cuci wajah dua kali sehari dan setelah berkeringat. "
+            "Hindari menggosok wajah terlalu keras agar kulit tidak mengalami iritasi. "
+            "3. Pilih produk perawatan yang tepat. Hindari produk berbahan dasar minyak (oil-based) "
+            "atau yang bersifat komedogenik karena dapat menyumbat pori-pori. "
+            "4. Jerawat dengan tingkat keparahan sangat tinggi berisiko meninggalkan bekas luka permanen "
+            "pada kulit, terutama jika tidak mendapatkan penanganan yang tepat."
         ),
-        "consultation": "Segera konsultasikan ke dokter kulit / dermatolog sesegera mungkin.",
-        "urgency": "urgent",
+        "consultation": (
+            "Segera konsultasikan kondisi kulit kepada dokter spesialis kulit "
+            "untuk mendapatkan pemeriksaan dan penanganan yang sesuai."
+        ),
+        "urgency": "critical",
     },
+}
+
+SEVERITY_MAPPING = {
+    "Mild": "Mild", "Ringan": "Mild",
+    "Moderate": "Moderate", "Sedang": "Moderate",
+    "Severe": "Severe", "Parah": "Severe",
+    "Very Severe": "Very Severe", "Sangat Parah": "Very Severe",
+}
+
+SKIN_TYPE_MAPPING = {
+    "Oily": "Oily", "Berminyak": "Oily",
+    "Dry": "Dry", "Kering": "Dry",
 }
 
 DISCLAIMER = (
     "Rekomendasi ini bersifat edukatif dan dihasilkan oleh sistem berbasis AI, "
-    "serta tidak menggantikan diagnosis atau penanganan dari dokter kulit. "
+    "serta tidak menggantikan diagnosis atau penanganan dari dokter spesialis kulit. "
     "Segera konsultasikan ke dokter kulit apabila kondisi tidak membaik atau memburuk."
 )
 
 
 def get_recommendation(severity_label: str, skin_type_label: str) -> dict:
-    """Runs both KBS modules independently and combines their output for display.
-    Mirrors the two-module architecture: severity and skin type never interact
-    inside a single combined rule (that's exactly what the redesign removed).
-    """
-    if skin_type_label not in SKIN_TYPE_RULES:
-        raise ValueError(f"Unknown skin type label: {skin_type_label}")
-    if severity_label not in SEVERITY_RULES:
-        raise ValueError(f"Unknown severity label: {severity_label}")
+    norm_severity = SEVERITY_MAPPING.get(severity_label, "Mild")
+    norm_skin = SKIN_TYPE_MAPPING.get(skin_type_label, "Oily")
 
-    skin_rule = SKIN_TYPE_RULES[skin_type_label]
-    severity_rule = SEVERITY_RULES[severity_label]
+    skin_rule = SKIN_TYPE_RULES[norm_skin]
+    severity_rule = SEVERITY_RULES[norm_severity]
 
     return {
         "skin_type": {
-            "label": skin_type_label,
+            "label": norm_skin,
             "rule_id": skin_rule["rule_id"],
             "routine": {
-                "pagi": [skin_rule["cleanser"], skin_rule["moisturizer"], skin_rule["sunscreen"]],
-                "malam": [skin_rule["cleanser"], skin_rule["moisturizer"]],
+                "pagi": [
+                    f"Cleanser: {skin_rule['cleanser']}",
+                    f"Moisturizer: {skin_rule['moisturizer']}",
+                    f"Sunscreen: {skin_rule['sunscreen']}"
+                ],
+                "malam": [
+                    f"Cleanser: {skin_rule['cleanser']}",
+                    f"Moisturizer: {skin_rule['moisturizer']}"
+                ],
             },
             "avoid": skin_rule["avoid"],
             "general_note": SKIN_TYPE_GENERAL_NOTE["text"],
         },
         "severity": {
-            "label": severity_label,
+            "label": norm_severity,
             "rule_id": severity_rule["rule_id"],
             "framing": severity_rule["framing"],
             "education": severity_rule["education"],

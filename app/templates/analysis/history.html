@@ -35,7 +35,6 @@
     margin-bottom: 8px;
   }
 
-  /* Card Utama dengan Efek Naik Halus */
   .acne-card-history {
     background: #ffffff;
     border: 1px solid #e1ebe5;
@@ -52,92 +51,35 @@
     box-shadow: 0 18px 38px -12px rgba(45, 106, 79, 0.15);
   }
 
-  /* Header Dokumen Khusus Cetak (Default Disembunyikan di Web) */
-  .print-document-header {
-    display: none;
-  }
-
-  /* Toolbar Filter & Pencarian */
   .history-toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 14px;
     margin-bottom: 24px;
   }
 
-  .search-input-wrap {
-    position: relative;
-    min-width: 260px;
-    flex: 1;
-    max-width: 360px;
-  }
-
-  .search-input-wrap svg {
-    position: absolute;
-    left: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #94a3b8;
-  }
-
-  .search-input-wrap input {
-    width: 100%;
-    padding: 9px 14px 9px 38px;
-    border-radius: 12px;
-    border: 1px solid #dce5e0;
-    background: #f8faf9;
-    font-size: 0.85rem;
-    color: #1e293b;
-    outline: none;
-    transition: border-color 0.2s, background-color 0.2s;
-    box-sizing: border-box;
-  }
-
-  .search-input-wrap input:focus {
-    border-color: #2d6a4f;
-    background: #ffffff;
-  }
-
   .filter-select {
-    padding: 9px 14px;
+    padding: 9px 36px 9px 14px;
     border-radius: 12px;
     border: 1px solid #dce5e0;
-    background: #f8faf9;
+    background: #f8faf9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 14px center;
     font-size: 0.82rem;
     font-weight: 500;
     color: #334155;
     outline: none;
     cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
   }
 
   .filter-select:focus {
     border-color: #2d6a4f;
+    background-color: #ffffff;
   }
 
-  .btn-export {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 9px 16px;
-    border-radius: 12px;
-    border: 1px solid #dce5e0;
-    background: #ffffff;
-    color: #334155;
-    font-size: 0.82rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .btn-export:hover {
-    border-color: #2d6a4f;
-    color: #1b4332;
-    background: #f0f7f3;
-  }
-
-  /* Struktur Tabel Modern */
   .table-responsive-wrapper {
     overflow-x: auto;
   }
@@ -198,7 +140,6 @@
     border-color: #cde4d6;
   }
 
-  /* Thumbnail Foto Wajah */
   .thumb-img {
     width: 44px;
     height: 44px;
@@ -209,7 +150,6 @@
     box-shadow: 0 2px 6px rgba(0,0,0,0.06);
   }
 
-  /* Badge Keparahan & Jenis Kulit */
   .badge-pill {
     display: inline-flex;
     align-items: center;
@@ -220,47 +160,13 @@
     font-weight: 600;
   }
 
-  .badge-ringan, .badge-sev-ringan, .badge-sev-mild {
-    background: #dcfce7;
-    color: #15803d;
-  }
+  .badge-sev-ringan, .badge-sev-mild { background: #dcfce7; color: #15803d; }
+  .badge-sev-sedang, .badge-sev-moderate { background: #fef3c7; color: #b45309; }
+  .badge-sev-parah, .badge-sev-severe { background: #fee2e2; color: #b91c1c; }
+  .badge-sev-sangat-parah { background: #f3e8ff; color: #7e22ce; }
+  .badge-skin-oily { background: #e0f2fe; color: #0369a1; }
+  .badge-skin-dry { background: #ffedd5; color: #c2410c; }
 
-  .badge-sedang, .badge-sev-sedang, .badge-sev-moderate {
-    background: #fef3c7;
-    color: #b45309;
-  }
-
-  .badge-parah, .badge-sev-parah, .badge-sev-severe {
-    background: #fee2e2;
-    color: #b91c1c;
-  }
-
-  .badge-sangat-parah, .badge-sev-sangat-parah {
-    background: #f3e8ff;
-    color: #7e22ce;
-  }
-
-  .badge-skin-oily {
-    background: #e0f2fe;
-    color: #0369a1;
-  }
-
-  .badge-skin-dry {
-    background: #ffedd5;
-    color: #c2410c;
-  }
-
-  .badge-skin-normal {
-    background: #dcfce7;
-    color: #15803d;
-  }
-
-  .badge-skin-combination {
-    background: #f3e8ff;
-    color: #7e22ce;
-  }
-
-  /* Tombol Aksi */
   .btn-view-action {
     display: inline-flex;
     align-items: center;
@@ -281,7 +187,6 @@
     box-shadow: 0 4px 10px rgba(45, 106, 79, 0.25);
   }
 
-  /* Tombol Hapus */
   .btn-delete-action {
     display: inline-flex;
     align-items: center;
@@ -305,7 +210,6 @@
     box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2);
   }
 
-  /* Pagination Bar */
   .pagination-bar {
     display: flex;
     align-items: center;
@@ -357,67 +261,98 @@
     margin-bottom: 16px;
   }
 
-  /* --- STYLE KHUSUS SAAT DICETAK / EKSPOR PDF --- */
-  @media print {
-    body {
-      background: #ffffff !important;
-      color: #000000 !important;
-    }
-    /* Sembunyikan sidebar, navbar utama, search bar, filter, dan tombol aksi */
-    .sidebar, .navbar, .history-toolbar, .pagination-bar, .btn-view-action, .form-group, form[action*="delete"] {
-      display: none !important;
-    }
-    .history-container {
-      max-width: 100% !important;
-      padding: 0 !important;
-      margin: 0 !important;
-    }
-    .acne-card-history {
-      border: none !important;
-      box-shadow: none !important;
-      padding: 0 !important;
-    }
-    /* Tampilkan Kop / Header Dokumen Resmi */
-    .print-document-header {
-      display: block !important;
-      text-align: center;
-      border-bottom: 2px solid #2d6a4f;
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-    }
-    .print-document-header h2 {
-      font-family: 'Outfit', sans-serif;
-      font-weight: 800;
-      color: #1b4332;
-      font-size: 1.5rem;
-      margin-bottom: 4px;
-    }
-    .print-document-header p {
-      font-size: 0.85rem;
-      color: #555555;
-      margin: 0;
-    }
-    /* Sembunyikan kolom aksi pada tabel saat dicetak */
-    .data-table-modern th:last-child,
-    .data-table-modern td:last-child {
-      display: none !important;
-    }
-    .data-table-modern tbody tr {
-      box-shadow: none !important;
-      background: transparent !important;
-      border-bottom: 1px solid #ddd !important;
-    }
-    .data-table-modern tbody tr td {
-      border: 1px solid #e2ece6 !important;
-      padding: 8px 12px !important;
-    }
+  /* Modal Konfirmasi Hapus di Web */
+  .delete-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 16px;
+  }
+
+  .delete-modal-overlay.show {
+    display: flex;
+  }
+
+  .delete-modal-card {
+    background: #ffffff;
+    border: 1px solid #e1ebe5;
+    border-radius: 24px;
+    padding: 28px 26px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.28);
+    animation: deleteModalPop 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes deleteModalPop {
+    0% { transform: scale(0.92); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .delete-modal-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #fef2f2;
+    color: #dc2626;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin: 0 auto 14px;
+  }
+
+  .delete-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .btn-modal-cancel {
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: 1px solid #dce5e0;
+    background: #f8faf9;
+    color: #334155;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-modal-cancel:hover {
+    background: #eef2f0;
+  }
+
+  .btn-modal-confirm-delete {
+    padding: 10px 22px;
+    border-radius: 12px;
+    border: none;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(220, 38, 38, 0.25);
+    transition: all 0.2s;
+  }
+
+  .btn-modal-confirm-delete:hover {
+    background: #b91c1c;
   }
 </style>
 
 <div class="history-container">
   
-  <!-- Header Halaman (Tampil di Web) -->
-  <div style="margin-bottom: 24px;" class="web-page-header">
+  <div style="margin-bottom: 24px;">
     <div class="history-eyebrow">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       Riwayat
@@ -426,48 +361,27 @@
     <p style="color: #64748b; font-size: 0.92rem; margin-bottom: 0;">Lihat dan bandingkan hasil klasifikasi kulit wajah yang pernah kamu lakukan.</p>
   </div>
 
-  <!-- Card Utama Berisi Tabel -->
   <div class="acne-card-history">
-    
-    <!-- Kop Surat / Header Dokumen Resmi (Hanya Muncul Saat Dicetak / Ekspor PDF) -->
-    <div class="print-document-header">
-      <h2>ACNECARE CLINICAL & AI REPORT</h2>
-      <p>Laporan Resmi Rekapitulasi Riwayat Analisis & Klasifikasi Tingkat Keparahan Kulit Wajah</p>
-      <p style="font-size: 0.75rem; color: #777; margin-top: 4px;">Dicetak pada: <span id="printDate"></span></p>
-    </div>
 
-    <!-- Filter Bar Toolbar -->
+    <!-- Toolbar Filter (Menggunakan fungsi onchange untuk submit parameter filter ke backend) -->
     <div class="history-toolbar">
-      <div class="search-input-wrap">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="historySearch" placeholder="Cari berdasarkan tanggal atau hasil..." onkeyup="filterHistory()">
-      </div>
-
       <div style="display: flex; align-items: center; gap: 10px;">
-        <select class="filter-select" id="filterSeverity" onchange="filterHistory()">
+        <select class="filter-select" id="filterSeverity" onchange="applyFilters()">
           <option value="">Semua Keparahan</option>
-          <option value="ringan">Ringan / Mild</option>
-          <option value="sedang">Sedang / Moderate</option>
-          <option value="parah">Parah / Severe</option>
-          <option value="sangat parah">Sangat Parah</option>
+          <option value="ringan" {% if current_severity == 'ringan' %}selected{% endif %}>Ringan / Mild</option>
+          <option value="sedang" {% if current_severity == 'sedang' %}selected{% endif %}>Sedang / Moderate</option>
+          <option value="parah" {% if current_severity == 'parah' %}selected{% endif %}>Parah / Severe</option>
+          <option value="sangat parah" {% if current_severity == 'sangat parah' %}selected{% endif %}>Sangat Parah / Very Severe</option>
         </select>
 
-        <select class="filter-select" id="filterSkin" onchange="filterHistory()">
+        <select class="filter-select" id="filterSkin" onchange="applyFilters()">
           <option value="">Semua Tipe Kulit</option>
-          <option value="oily">Berminyak (Oily)</option>
-          <option value="dry">Kering (Dry)</option>
-          <option value="normal">Normal</option>
-          <option value="combination">Kombinasi</option>
+          <option value="oily" {% if current_skin == 'oily' %}selected{% endif %}>Berminyak (Oily)</option>
+          <option value="dry" {% if current_skin == 'dry' %}selected{% endif %}>Kering (Dry)</option>
         </select>
-
-        <button type="button" class="btn-export" onclick="window.print()" title="Cetak / Ekspor Dokumen PDF">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Ekspor Dokumen</span>
-        </button>
       </div>
     </div>
 
-    <!-- Tabel Data Analisis -->
     {% if pagination.items %}
     <div class="table-responsive-wrapper">
       <table class="data-table-modern" id="historyTable">
@@ -477,7 +391,7 @@
             <th>Tanggal</th>
             <th>Keparahan</th>
             <th>Jenis Kulit</th>
-            <th>Kepercayaan</th>
+            <th>Keyakinan Keparahan</th>
             <th style="text-align: right;">Aksi</th>
           </tr>
         </thead>
@@ -505,14 +419,12 @@
             </td>
             <td style="text-align: right;" onclick="event.stopPropagation();">
               <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px;">
-                <!-- Tombol Lihat -->
                 <a class="btn-view-action" href="{{ url_for('analysis.result', analysis_id=a.id) }}">
                   Lihat
                 </a>
 
-                <!-- Tombol Hapus (Menghapus Foto & Data di Database) -->
-                <form action="{{ url_for('analysis.delete', analysis_id=a.id) }}" method="POST" style="margin: 0; display: inline;" onsubmit="return confirm('Apakah kamu yakin ingin menghapus foto dan riwayat analisis ini secara permanen?');">
-                  <button type="submit" class="btn-delete-action" title="Hapus riwayat ini">
+                <form action="{{ url_for('analysis.delete', analysis_id=a.id, page=pagination.page) }}" method="POST" style="margin: 0; display: inline;" class="delete-history-form">
+                  <button type="button" class="btn-delete-action btn-open-delete-modal" title="Hapus riwayat ini">
                     <i class="bi bi-trash3-fill"></i>
                   </button>
                 </form>
@@ -524,68 +436,63 @@
       </table>
     </div>
 
-    <!-- Navigasi Halaman (Pagination) -->
+    <!-- Pagination Bar dengan mempertahankan parameter filter yang sedang aktif -->
     <div class="pagination-bar">
       {% if pagination.has_prev %}
-        <a class="page-link-custom" href="{{ url_for('analysis.history', page=pagination.prev_num) }}">← Sebelumnya</a>
+        <a class="page-link-custom" href="{{ url_for('analysis.history', page=pagination.prev_num, severity=current_severity, skin=current_skin) }}">← Sebelumnya</a>
       {% endif %}
       <span class="page-info-tag">Halaman {{ pagination.page }} dari {{ pagination.pages or 1 }}</span>
       {% if pagination.has_next %}
-        <a class="page-link-custom" href="{{ url_for('analysis.history', page=pagination.next_num) }}">Selanjutnya →</a>
+        <a class="page-link-custom" href="{{ url_for('analysis.history', page=pagination.next_num, severity=current_severity, skin=current_skin) }}">Selanjutnya →</a>
       {% endif %}
     </div>
 
     {% else %}
-    <!-- State Kosong Jika Belum Ada Data -->
     <div class="empty-state-wrap">
       <div class="empty-icon">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       </div>
       <h3 class="font-display" style="font-size: 1.25rem; font-weight: 800; color: #102a1e; margin-bottom: 6px;">Belum Ada Riwayat</h3>
-      <p style="color: #64748b; font-size: 0.88rem; max-width: 320px; margin: 0 auto 20px;">Semua hasil pemeriksaan dan rekomendasi AI kamu akan otomatis tersimpan di halaman ini.</p>
-      <a class="page-link-custom" style="background: #2d6a4f; color: #ffffff; border-color: #2d6a4f; padding: 10px 24px;" href="{{ url_for('analysis.upload') }}">
-        Mulai Analisis Sekarang
+      <p style="color: #64748b; font-size: 0.88rem; max-width: 320px; margin: 0 auto 20px;">Hasil filter tidak ditemukan atau belum ada riwayat analisis untuk kategori ini.</p>
+      <a class="page-link-custom" style="background: #2d6a4f; color: #ffffff; border-color: #2d6a4f; padding: 10px 24px;" href="{{ url_for('analysis.history') }}">
+        Reset Filter
       </a>
     </div>
     {% endif %}
 
   </div>
 </div>
+
+<!-- Modal Konfirmasi Hapus Riwayat -->
+<div class="delete-modal-overlay" id="deleteConfirmModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+  <div class="delete-modal-card">
+    <div class="delete-modal-icon">
+      <i class="bi bi-trash3-fill"></i>
+    </div>
+    <h3 class="font-display" id="deleteModalTitle" style="font-size: 1.15rem; font-weight: 800; color: #102a1e; margin-bottom: 6px;">Hapus Riwayat Analisis?</h3>
+    <p style="font-size: 0.86rem; color: #64748b; line-height: 1.5; margin-bottom: 0;">
+      Apakah kamu yakin ingin menghapus foto dan riwayat analisis ini secara permanen?
+    </p>
+    <div class="delete-modal-actions">
+      <button type="button" class="btn-modal-cancel" id="btnCancelDelete">Batal</button>
+      <button type="button" class="btn-modal-confirm-delete" id="btnConfirmDelete">Ya, Hapus</button>
+    </div>
+  </div>
+</div>
 {% endblock %}
 
 {% block scripts %}
 <script>
-  // Otomatis isi tanggal cetak saat tombol ekspor ditekan
-  document.getElementById('printDate').innerText = new Date().toLocaleDateString('id-ID', {
-    day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
-  });
-
-  function filterHistory() {
-    const searchVal = document.getElementById('historySearch').value.toLowerCase();
-    const severityVal = document.getElementById('filterSeverity').value.toLowerCase();
-    const skinVal = document.getElementById('filterSkin').value.toLowerCase();
-    const table = document.getElementById('historyTable');
-    if (!table) return;
-
-    const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
-
-    for (let i = 0; i < rows.length; i++) {
-      const text = rows[i].textContent.toLowerCase();
-      const matchSearch = text.includes(searchVal);
-
-      // Pencocokan tepat (exact match) pada kolom keparahan (indeks ke-2)
-      const severityCellText = rows[i].getElementsByTagName('td')[2].textContent.toLowerCase().trim();
-      const cleanSeverityText = severityCellText.replace('●', '').trim();
-      const matchSeverity = !severityVal || cleanSeverityText === severityVal;
-
-      const matchSkin = !skinVal || text.includes(skinVal);
-
-      if (matchSearch && matchSeverity && matchSkin) {
-        rows[i].style.display = '';
-      } else {
-        rows[i].style.display = 'none';
-      }
-    }
+  // Fungsi untuk mengirim request filter ke server secara global ke seluruh halaman database
+  function applyFilters() {
+    const severity = document.getElementById('filterSeverity').value;
+    const skin = document.getElementById('filterSkin').value;
+    
+    let url = "{{ url_for('analysis.history') }}?page=1";
+    if (severity) url += `&severity=${encodeURIComponent(severity)}`;
+    if (skin) url += `&skin=${encodeURIComponent(skin)}`;
+    
+    window.location.href = url;
   }
 
   document.querySelectorAll('.clickable-row').forEach(row => {
@@ -595,5 +502,49 @@
       }
     });
   });
+
+  (function () {
+    const modal = document.getElementById('deleteConfirmModal');
+    const btnCancel = document.getElementById('btnCancelDelete');
+    const btnConfirm = document.getElementById('btnConfirmDelete');
+    let pendingForm = null;
+
+    function openDeleteModal(form) {
+      pendingForm = form;
+      modal.classList.add('show');
+    }
+
+    function closeDeleteModal() {
+      modal.classList.remove('show');
+      pendingForm = null;
+    }
+
+    document.querySelectorAll('.btn-open-delete-modal').forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const form = this.closest('form');
+        if (form) openDeleteModal(form);
+      });
+    });
+
+    btnCancel.addEventListener('click', closeDeleteModal);
+
+    btnConfirm.addEventListener('click', function () {
+      if (pendingForm) {
+        pendingForm.submit();
+      }
+    });
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeDeleteModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('show')) {
+        closeDeleteModal();
+      }
+    });
+  })();
 </script>
 {% endblock %}

@@ -7,3 +7,4 @@ uploads/*
 !uploads/.gitkeep
 app/ml/weights/
 .DS_Store
+model_lama_backup/

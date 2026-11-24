@@ -1,0 +1,210 @@
+{% extends "app_base.html" %}
+{% block title %}Manajemen Pengguna — Admin AcneCare{% endblock %}
+
+{% block app_content %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  .admin-wrapper { max-width: 1400px; margin: 0 auto; padding-bottom: 50px; font-family: 'Plus Jakarta Sans', sans-serif; color: #1e293b; }
+  .font-display { font-family: 'Outfit', sans-serif; }
+  
+  .admin-toast { padding: 12px 18px; border-radius: 12px; font-size: 0.88rem; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; font-weight: 500; }
+  .admin-toast-success { background: #d8f3dc; color: #1b4332; border: 1px solid #b7e4c7; }
+  .admin-toast-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+  .admin-card-panel { background: #ffffff; border: 1px solid #e2ece6; border-radius: 20px; box-shadow: 0 4px 20px rgba(45, 106, 79, 0.04); margin-bottom: 28px; overflow: hidden; }
+  .admin-card-header { padding: 20px 24px; background: #fcfcfb; border-bottom: 1px solid #e2ece6; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+  .admin-card-title { font-family: 'Outfit', sans-serif; font-size: 1.05rem; font-weight: 700; color: #102a1e; margin: 0; display: flex; align-items: center; gap: 8px; }
+  
+  .admin-table-container { width: 100%; overflow-x: auto; }
+  .admin-data-table { width: 100%; border-collapse: collapse; white-space: nowrap; text-align: left; }
+  .admin-data-table th { background: #f8faf9; font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase; padding: 12px 20px; border-bottom: 2px solid #e2ece6; letter-spacing: 0.04em; }
+  .admin-data-table td { padding: 14px 20px; font-size: 0.88rem; color: #1e293b; border-bottom: 1px solid #f1f5f3; font-weight: 500; }
+  .admin-data-table tr:hover { background-color: #f8faf9; }
+
+  .btn-admin-action { background: #2d6a4f; color: #ffffff; border: none; padding: 8px 16px; border-radius: 10px; font-weight: 600; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+  .btn-admin-action:hover { background: #1b4332; transform: translateY(-1px); color: #fff; }
+  
+  .btn-sub-action { padding: 5px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 600; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
+  .btn-sub-edit { background: #e0f2fe; color: #0369a1; }
+  .btn-sub-delete { background: #fee2e2; color: #991b1b; }
+
+  .modal-overlay-custom { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); z-index: 9999; backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 16px; }
+  .modal-content-box { background: #ffffff; width: 100%; max-width: 440px; border-radius: 20px; padding: 28px; box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+  .form-label-custom { display: block; font-size: 0.8rem; font-weight: 600; color: #475569; margin-bottom: 6px; }
+  .form-input-custom { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid #dbe5df; font-size: 0.88rem; outline: none; box-sizing: border-box; margin-bottom: 14px; font-family: 'Plus Jakarta Sans', sans-serif; }
+  .form-input-custom:focus { border-color: #2d6a4f; box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.12); }
+</style>
+
+<div class="admin-wrapper">
+  <div style="margin-bottom: 24px; border-bottom: 1px solid #e2ece6; padding-bottom: 16px;">
+    <div style="font-size: 0.75rem; font-weight: 700; color: #2d6a4f; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Pengelolaan Data</div>
+    <h1 class="font-display" style="font-size: 1.75rem; font-weight: 800; color: #102a1e; margin: 0;">Direktori Manajemen Pengguna</h1>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="admin-toast admin-toast-{{ category }}"><i class="bi bi-info-circle-fill"></i><span>{{ message }}</span></div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="admin-card-panel">
+    <div class="admin-card-header">
+      <h3 class="admin-card-title"><i class="bi bi-people-fill" style="color: #2d6a4f;"></i> Daftar Akun Pengguna</h3>
+      
+      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+        <form method="GET" action="{{ url_for('admin.manage_users') }}" style="margin: 0; display: flex; align-items: center;">
+          <div style="position: relative; display: flex; align-items: center;">
+            <input type="text" name="q" class="form-input-custom" style="margin-bottom: 0; width: 240px; padding: 8px 38px 8px 14px;" placeholder="Cari nama atau email..." value="{{ search_query }}">
+            <button type="submit" style="position: absolute; right: 4px; background: none; border: none; cursor: pointer; color: #2d6a4f; padding: 6px 10px; font-size: 0.95rem;" title="Cari">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+        </form>
+
+        <button type="button" class="btn-admin-action" onclick="openAddModal()">
+          <i class="bi bi-person-plus-fill"></i> Tambah Akun
+        </button>
+      </div>
+    </div>
+
+    <div class="admin-table-container">
+      <table class="admin-data-table">
+        <thead>
+          <tr>
+            <th style="width: 60px;">No</th>
+            <th>Nama Lengkap</th>
+            <th>Alamat Email</th>
+            <th>Tanggal Bergabung</th>
+            <th style="text-align: center;">Total Pengecekan</th>
+            <th style="text-align: center; width: 140px;">Tindakan</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if users_with_stats %}
+            {% for user, total_checks in users_with_stats %}
+              <tr>
+                <td>{{ loop.index }}</td>
+                <td><strong>{{ user.full_name }}</strong></td>
+                <td><span style="color: #64748b;">{{ user.email }}</span></td>
+                <td>{{ user.created_at.strftime('%d %b %Y') if user.created_at else 'Baru Saja' }}</td>
+                <td style="text-align: center;">
+                  <span style="background: #e8f5ec; color: #2d6a4f; padding: 4px 10px; border-radius: 99px; font-weight: 700; font-size: 0.78rem;">{{ total_checks }} Sesi</span>
+                </td>
+                <td style="text-align: center;">
+                  <div style="display: inline-flex; gap: 6px; justify-content: center;">
+                    <button type="button" class="btn-sub-action btn-sub-edit" onclick="openEditModal('{{ user.id }}', '{{ user.full_name }}', '{{ user.email }}')"><i class="bi bi-pencil-square"></i> Edit</button>
+                    
+                    <!-- Tombol Hapus memicu Modal Konfirmasi Interaktif -->
+                    <button type="button" class="btn-sub-action btn-sub-delete" onclick="openDeleteModal('{{ user.id }}', '{{ user.full_name }}')">
+                      <i class="bi bi-trash-fill"></i> Hapus
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          {% else %}
+            <tr><td colspan="6" style="text-align: center; color: #64748b; padding: 32px;">Tidak ada data pengguna ditemukan.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL TAMBAH -->
+<div class="modal-overlay-custom" id="addUserModal">
+  <div class="modal-content-box">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+      <h3 class="font-display" style="margin:0; font-size: 1.1rem; font-weight:700;">Registrasi Akun Pengguna</h3>
+      <button type="button" onclick="closeAddModal()" style="background:none; border:none; font-size:1.3rem; cursor:pointer;">&times;</button>
+    </div>
+    <form action="{{ url_for('admin.add_user') }}" method="POST">
+      <label class="form-label-custom">Nama Lengkap</label>
+      <input type="text" name="full_name" class="form-input-custom" required placeholder="Nama lengkap">
+      <label class="form-label-custom">Alamat Email</label>
+      <input type="email" name="email" class="form-input-custom" required placeholder="email@domain.com">
+      <label class="form-label-custom">Kata Sandi</label>
+      <div style="position: relative; margin-bottom: 14px;">
+        <input type="password" name="password" id="add_pass" class="form-input-custom" required placeholder="Minimal 8 karakter" style="margin-bottom:0; padding-right:40px;">
+        <button type="button" onclick="togglePass('add_pass', 'add_e')" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer;"><i class="bi bi-eye-slash" id="add_e"></i></button>
+      </div>
+      <button type="submit" class="btn-admin-action" style="width: 100%; justify-content: center; padding: 10px;">Simpan Akun</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL EDIT -->
+<div class="modal-overlay-custom" id="editUserModal">
+  <div class="modal-content-box">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+      <h3 class="font-display" style="margin:0; font-size: 1.1rem; font-weight:700;">Sunting Akun</h3>
+      <button type="button" onclick="closeEditModal()" style="background:none; border:none; font-size:1.3rem; cursor:pointer;">&times;</button>
+    </div>
+    <form id="editUserForm" method="POST">
+      <label class="form-label-custom">Nama Lengkap</label>
+      <input type="text" id="edit_full_name" name="full_name" class="form-input-custom" required>
+      <label class="form-label-custom">Alamat Email</label>
+      <input type="email" id="edit_email" name="email" class="form-input-custom" required>
+      <label class="form-label-custom">Kata Sandi Baru (Opsional)</label>
+      <div style="position: relative; margin-bottom: 14px;">
+        <input type="password" id="edit_password" name="password" class="form-input-custom" placeholder="Kosongkan jika tetap" style="margin-bottom:0; padding-right:40px;">
+        <button type="button" onclick="togglePass('edit_password', 'edit_e')" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer;"><i class="bi bi-eye-slash" id="edit_e"></i></button>
+      </div>
+      <button type="submit" class="btn-admin-action" style="width: 100%; justify-content: center; padding: 10px;">Perbarui Data</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL KONFIRMASI HAPUS (VALIDASI YAKIN MAU DIHAPUS) -->
+<div class="modal-overlay-custom" id="deleteUserModal">
+  <div class="modal-content-box" style="text-align: center; max-width: 400px;">
+    <div style="width: 56px; height: 56px; border-radius: 50%; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin: 0 auto 16px auto;">
+      <i class="bi bi-exclamation-triangle-fill"></i>
+    </div>
+    <h3 class="font-display" style="margin: 0 0 8px 0; font-size: 1.2rem; font-weight: 700; color: #1e293b;">Konfirmasi Penghapusan</h3>
+    <p style="font-size: 0.9rem; color: #64748b; margin: 0 0 20px 0; line-height: 1.5;">
+      Apakah Anda yakin ingin menghapus akun <strong id="deleteUserName" style="color: #0f172a;"></strong>? Tindakan ini akan menghapus seluruh riwayat analisis terkait secara permanen.
+    </p>
+    <div style="display: flex; gap: 10px;">
+      <button type="button" onclick="closeDeleteModal()" style="flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; font-weight: 600; cursor: pointer;">Batal</button>
+      <form id="deleteUserForm" method="POST" style="flex: 1; margin: 0;">
+        <button type="submit" style="width: 100%; padding: 10px; border-radius: 10px; border: none; background: #dc2626; color: #ffffff; font-weight: 600; cursor: pointer;">Ya, Hapus</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openAddModal() { document.getElementById('addUserModal').style.display = 'flex'; }
+  function closeAddModal() { document.getElementById('addUserModal').style.display = 'none'; }
+  
+  function openEditModal(id, name, email) {
+    document.getElementById('edit_full_name').value = name;
+    document.getElementById('edit_email').value = email;
+    document.getElementById('edit_password').value = '';
+    document.getElementById('editUserForm').action = "/admin/user/edit/" + id;
+    document.getElementById('editUserModal').style.display = 'flex';
+  }
+  function closeEditModal() { document.getElementById('editUserModal').style.display = 'none'; }
+
+  /* Fungsi Modal Konfirmasi Hapus */
+  function openDeleteModal(id, name) {
+    document.getElementById('deleteUserName').textContent = name;
+    document.getElementById('deleteUserForm').action = "/admin/user/delete/" + id;
+    document.getElementById('deleteUserModal').style.display = 'flex';
+  }
+  function closeDeleteModal() { document.getElementById('deleteUserModal').style.display = 'none'; }
+
+  function togglePass(id, iconId) {
+    const inp = document.getElementById(id);
+    const ico = document.getElementById(iconId);
+    if (inp.type === "password") { inp.type = "text"; ico.classList.replace("bi-eye-slash", "bi-eye"); }
+    else { inp.type = "password"; ico.classList.replace("bi-eye", "bi-eye-slash"); }
+  }
+</script>
+{% endblock %}
