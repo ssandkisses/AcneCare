@@ -348,6 +348,98 @@
   .btn-modal-confirm-delete:hover {
     background: #b91c1c;
   }
+
+  /* =========================================================
+     TAMPILAN HP (<= 640px): baris tabel riwayat menjadi kartu
+     agar semua kolom terlihat tanpa geser ke kanan.
+     Desktop tidak berubah.
+
+     Susunan tiap kartu (semua kartu sejajar di garis yang sama):
+       [ Foto ]  Tanggal
+                 [Keparahan] [Jenis kulit]
+                 Keyakinan xx%          [Lihat][Hapus]
+     ========================================================= */
+  @media (max-width: 640px) {
+    .acne-card-history { padding: 18px 14px; }
+
+    /* Filter: dua dropdown berbagi lebar, tidak keluar dari kartu */
+    .history-toolbar { justify-content: stretch; margin-bottom: 14px; }
+    .history-toolbar > div { width: 100%; }
+    .filter-select {
+      flex: 1 1 0;
+      min-width: 0;
+      width: 100%;
+      font-size: 0.78rem;
+      padding: 9px 28px 9px 12px;
+      background-position: right 10px center;
+      text-overflow: ellipsis;
+    }
+
+    /* Tabel -> daftar kartu */
+    .table-responsive-wrapper { overflow-x: visible; }
+    .data-table-modern,
+    .data-table-modern tbody { display: block; width: 100%; }
+
+    /* Header kolom disembunyikan secara visual (tetap terbaca screen reader) */
+    .data-table-modern thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    /* Kolom: foto | teks (lebar mengikuti badge keparahan) | sisa | tombol aksi.
+       Karena kolom 2 selalu selebar badge keparahan, badge jenis kulit
+       selalu menempel rapi di sebelahnya dengan jarak yang sama. */
+    .data-table-modern tbody tr {
+      display: grid;
+      grid-template-columns: 70px auto minmax(0, 1fr) auto;
+      column-gap: 8px;
+      row-gap: 10px;
+      align-items: center;
+      padding: 14px 12px;
+      margin-bottom: 10px;
+      border: 1px solid #f1f5f3;
+      border-radius: 16px;
+    }
+
+    .data-table-modern tbody tr td,
+    .data-table-modern tbody tr td:first-child,
+    .data-table-modern tbody tr td:last-child {
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      min-width: 0;
+      width: auto !important;   /* menimpa style="width: 70px" pada sel foto */
+    }
+
+    .thumb-img { width: 64px; height: 64px; border-radius: 16px; }
+    .badge-pill { white-space: nowrap; }
+
+    /* Penempatan tiap sel di dalam kartu */
+    .data-table-modern tbody tr td:nth-child(1) { grid-column: 1; grid-row: 1 / span 3; align-self: center; justify-self: start; }  /* Foto */
+    .data-table-modern tbody tr td:nth-child(2) { grid-column: 2 / -1; grid-row: 1; white-space: nowrap; }                         /* Tanggal */
+    .data-table-modern tbody tr td:nth-child(3) { grid-column: 2; grid-row: 2; justify-self: start; }                              /* Keparahan */
+    .data-table-modern tbody tr td:nth-child(4) { grid-column: 3; grid-row: 2; justify-self: start; }                              /* Jenis kulit */
+    .data-table-modern tbody tr td:nth-child(5) { grid-column: 2 / 4; grid-row: 3; font-size: 0.82rem; white-space: nowrap; }      /* Keyakinan */
+    .data-table-modern tbody tr td:nth-child(5)::before { content: "Keyakinan "; color: #94a3b8; font-weight: 500; }
+    .data-table-modern tbody tr td:nth-child(6) { grid-column: 4; grid-row: 3; justify-self: end; }                                /* Aksi */
+
+    .pagination-bar { flex-wrap: wrap; }
+  }
+
+  /* HP sempit (<= 400px): foto dikecilkan, tombol Aksi turun ke baris sendiri
+     di sisi kanan supaya tidak ada yang terpotong */
+  @media (max-width: 400px) {
+    .data-table-modern tbody tr { grid-template-columns: 60px auto minmax(0, 1fr); }
+    .thumb-img { width: 52px; height: 52px; border-radius: 14px; }
+    .badge-pill { padding: 4px 9px; font-size: 0.72rem; }
+    .data-table-modern tbody tr td:nth-child(1) { grid-row: 1 / span 4; }
+    .data-table-modern tbody tr td:nth-child(5) { grid-column: 2 / -1; }
+    .data-table-modern tbody tr td:nth-child(6) { grid-column: 2 / -1; grid-row: 4; }
+  }
 </style>
 
 <div class="history-container">

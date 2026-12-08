@@ -319,17 +319,18 @@
       drawOverlay(t);
       setCaption(t);
 
-      var vw = renderer.domElement.width, vh = renderer.domElement.height;
+      // CATATAN: jangan panggil renderer.setViewport() dengan ukuran piksel kanvas.
+      // Three.js mengalikan nilainya dengan pixelRatio, jadi di layar HP (dpr 2)
+      // viewport menjadi 2x lebih besar dan adegan terpotong. Viewport utama sudah
+      // diatur otomatis oleh renderer.setSize(); render target memakai rt.viewport.
       // 1) pandangan kamera HP -> render target
       renderer.setClearColor(0xdcebe2, 1);
       renderer.setRenderTarget(rt);
-      renderer.setViewport(0, 0, RT_W, RT_H);
       renderer.clear();
       renderer.render(scene, phoneCam);
       renderer.setRenderTarget(null);
       renderer.setClearColor(0x000000, 0);
       // 2) adegan utama
-      renderer.setViewport(0, 0, vw, vh);
       renderer.clear();
       renderer.render(scene, mainCam);
       // 3) viewfinder + panduan
