@@ -29,6 +29,29 @@
   .badge-parah { background: #ffedd5; color: #9a3412; }
   .badge-sangat-parah { background: #fee2e2; color: #991b1b; }
   .badge-skin { background: #e0f2fe; color: #0369a1; }
+
+  .analytics-grid-wrap {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .analytics-grid-wrap > div { min-width: 0; }
+
+  @media (max-width: 900px) {
+    .analytics-grid-wrap {
+      grid-template-columns: 1fr;
+      padding: 16px;
+      gap: 22px;
+    }
+
+    .admin-card-header { padding: 16px; }
+    .admin-card-title { font-size: 0.95rem; }
+
+    .admin-data-table th { padding: 10px 14px; }
+    .admin-data-table td { padding: 12px 14px; font-size: 0.82rem; }
+  }
 </style>
 
 <div class="admin-wrapper">
@@ -49,7 +72,7 @@
       <h3 class="admin-card-title"><i class="bi bi-bar-chart-line-fill" style="color: #2d6a4f;"></i> Rekapitulasi Kasus Berdasarkan Kategori Diagnostik AI</h3>
     </div>
 
-    <div style="padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px;" class="analytics-grid-wrap">
+    <div class="analytics-grid-wrap">
       
       <!-- Tabel Distribusi Tingkat Keparahan -->
       <div>

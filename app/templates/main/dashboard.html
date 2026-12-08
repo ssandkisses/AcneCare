@@ -216,6 +216,8 @@
     display: flex;
     align-items: center;
     gap: 14px;
+    flex: 1;
+    min-width: 0;
   }
 
   .activity-icon-sq {
@@ -249,6 +251,8 @@
     font-size: 0.75rem;
     font-weight: 700;
     text-transform: capitalize;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .pill-mild { background: #d8f3dc; color: #1b4332; }
@@ -325,6 +329,29 @@
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(45, 106, 79, 0.35);
   }
+
+  @media (max-width: 640px) {
+  .dash-panel { padding: 20px 16px; }
+
+  .activity-item-row {
+    flex-wrap: wrap;
+    padding: 12px 6px;
+    row-gap: 8px;
+  }
+
+  .activity-icon-sq {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .activity-item-row > div:last-child {
+    margin-left: 50px;
+  }
+
+  .activity-item-row:hover { transform: none; }
+  }
 </style>
 
 <div class="dash-wrapper">
@@ -358,18 +385,22 @@
       </div>
     </div>
 
-    <!-- Card 2: Hasil Terbaru -->
+    <!-- Card 2: Keparahan Terakhir -->
     <div class="stat-card-box">
       <div>
-        <div class="stat-value" style="font-size: 1.5rem;">
-          {% if recent_analyses and recent_analyses|length > 0 %}
-            {{ recent_analyses[0].severity_label }}
-          {% else %}
-            Clear
-          {% endif %}
-        </div>
-        <div class="stat-label">Hasil Terbaru</div>
-        <div class="stat-sub">Terkini</div>
+        {% if recent_analyses and recent_analyses|length > 0 %}
+          {% set latest = recent_analyses[0] %}
+          {% set bulan = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'] %}
+          <div class="stat-value" style="font-size: 1.5rem;">{{ latest.severity_label }}</div>
+          <div class="stat-label">Tingkat Keparahan Terakhir</div>
+          <div class="stat-sub">
+            {{ latest.created_at.day }} {{ bulan[latest.created_at.month - 1] }} {{ latest.created_at.year }}
+          </div>
+        {% else %}
+          <div class="stat-value" style="font-size: 1.5rem;">-</div>
+          <div class="stat-label">Tingkat Keparahan Terakhir</div>
+          <div class="stat-sub">Belum ada analisis</div>
+        {% endif %}
       </div>
       <div class="stat-icon-pill" style="background: #fef3c7; color: #b45309;">
         <i class="bi bi-emoji-smile"></i>
@@ -386,7 +417,7 @@
             0.0%
           {% endif %}
         </div>
-        <div class="stat-label">Rata-rata Keyakinan Model</div>
+        <div class="stat-label">Rata-rata Keyakinan Prediksi Keparahan</div>
         <div class="stat-sub">
           {% if avg_confidence >= 80 %}
             Keyakinan tinggi
@@ -406,7 +437,7 @@
     <div class="stat-card-box">
       <div>
         <div class="stat-value">{{ total_scans or 0 }}</div>
-        <div class="stat-label">Rekomendasi Dilihat</div>
+        <div class="stat-label">Total Rekomendasi</div>
         <div class="stat-sub">Aturan pakar KBS</div>
       </div>
       <div class="stat-icon-pill" style="background: #f3e8ff; color: #7e22ce;">
@@ -487,7 +518,7 @@
       </div>
       <h3 class="next-scan-title">Siap untuk pemindaian berikutnya?</h3>
       <p class="next-scan-subtitle">
-        Dapatkan wawasan kecerdasan buatan seketika untuk tingkat keparahan jerawat dan tipe sebum kulitmu.
+        Unggah foto wajah untuk mengetahui tingkat keparahan jerawat dan jenis kulitmu, lengkap dengan rekomendasi perawatannya.
       </p>
       <a href="{{ url_for('analysis.upload') }}" class="btn-wide-analyze">
         <i class="bi bi-camera"></i>

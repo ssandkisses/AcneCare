@@ -195,16 +195,34 @@
 
   .result-grid-top {
     grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    align-items: center;
+  }
+  .result-grid-top .result-image {
+    align-self: center;
+    width: fit-content;
+    max-width: 100%;
+    aspect-ratio: auto;
+    height: auto;
+    padding: 0;
+    overflow: hidden;
+    line-height: 0;
   }
   .result-grid-top .result-image img {
-    width: 100%;
+    display: block;
+    width: auto;
+    max-width: 100%;
     height: auto;
     max-height: 480px;
     object-fit: contain;
   }
   @media (max-width: 960px) {
     .result-grid-top { grid-template-columns: minmax(0, 1fr); }
-    .result-grid-top .result-image img { max-height: 420px; }
+    .result-grid-top .result-image { margin: 0 auto; }
+    .result-grid-top .result-image img { max-height: 340px; }
+  }
+  @media (max-width: 640px) {
+    .result-grid-top .result-image { max-width: 260px; }
+    .result-grid-top .result-image img { max-height: 280px; }
   }
 
   /* ================= INTERACTIVE UI/UX MICRO-ANIMATIONS ================= */
